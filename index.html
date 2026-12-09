@@ -65,6 +65,13 @@ header h1{font-size:16px}
 input,select,textarea{font-size:16px}
 .bar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+@media (min-width:820px){
+ main{max-width:780px;margin:0 auto;padding-left:20px;padding-right:20px}
+ nav{justify-content:center}
+ .bar{left:50%;right:auto;transform:translateX(-50%);width:780px;max-width:100%;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:12px 12px 0 0}
+ .ov .in{max-width:480px}
+ .menu{right:max(10px,calc(50% - 390px))}
+}
 header .t h1,header .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hlogo{height:44px;flex:0 0 auto;background:#fff;border-radius:8px;padding:4px 6px}
 nav button{color:#b9c6e6}
@@ -1024,7 +1031,7 @@ document.querySelector('main').addEventListener('change',function(){calc();saveD
 
 renderGripNorm();
 /* ---------- akun ---------- */
-var APP_VERSION='4.4 (15 Nov 2026)';
+var APP_VERSION='4.5 (9 Des 2026)';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='app.local'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var DEFAULT_CONFIG={apiKey:"AIzaSyDm_HcF1wc8oK7lahzJQCJCTlvrZJXJsJc",authDomain:"fisioterapi-ummetro.firebaseapp.com",projectId:"fisioterapi-ummetro",storageBucket:"fisioterapi-ummetro.firebasestorage.app",messagingSenderId:"411291393908",appId:"1:411291393908:web:0a2e99907fc6357a88d621"}; /* bisa diisi konfigurasi Firebase bawaan saat build */
 var ME=null;
