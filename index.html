@@ -1227,15 +1227,16 @@ function printProg(L){var S=pgSeries(),M=pgMetrics(S);if(!M.length)return '';
  M.map(function(x){var m=x.m;return '<tr><td>'+m[1]+' ('+m[2]+')</td>'+S.recs.map(function(r){var v=pgVal(m,r);return '<td>'+(v==null?'–':nf(v))+'</td>'}).join('')+'<td><b>'+(x.d>0?'+':'')+nf(x.d)+'</b> '+(x.cls==='up'?'membaik':x.cls==='dn'?'menurun':'')+'</td></tr>'}).join('')+'</table>'+
  '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px">'+M.map(function(x){var m=x.m;return '<div style="border:1px solid #bbb;border-radius:6px;padding:4px 6px;page-break-inside:avoid;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="font-size:8.5pt;font-weight:bold">'+m[1]+' <span style="font-weight:normal">('+m[2]+')</span> <span style="float:right;color:'+(x.cls==='up'?'#1E8E3E':x.cls==='dn'?'#D93025':'#555')+'">'+(x.d>0?'+':'')+nf(x.d)+'</span></div>'+lineSVG(x.pts,m[3])+'</div>'}).join('')+'</div>'+
  '<p style="font-size:8.5pt;margin:3px 0 0">Hijau = membaik, merah = menurun, biru = tanpa arah baik/buruk.</p>'}
-function reExam(id){var r=REC.find(function(x){return x.id===id});if(!r)return;
+function reExam(id){var r=REC.concat(ALL||[]).find(function(x){return x.id===id});if(!r)return;
  if(!confirm('Mulai pemeriksaan ulang untuk '+(r.d.nama||'klien ini')+'? Form saat ini akan diganti (data tersimpan tidak berubah).'))return;
  var d={};['no','nama','r_jk','tgllahir','usia','tb','dominan','prov','kab','kec','kel','alamat','hp','pekerjaan','riwayat','riwKel','modePrak','mhsNim','mhsKel','mhsKelas','mhsMk','mhsDosen'].forEach(function(k){if(r.d[k]!==undefined)d[k]=r.d[k]});
  TESTS.forEach(function(t){d[t.cb]=!!r.d[t.cb]});d.tglperiksa=today();d.jam=nowTime();d.pemeriksa=ME&&ME.nama?ME.nama:'';
  editingId=null;FOREIGN=null;fill(d);if($('tgllahir').value)$('tgllahir').dispatchEvent(new Event('change'));saveDraft();go('identitas');toast('Identitas terisi. Lakukan tes, lalu lihat grafik perkembangan di tab Hasil.')}
 /* ================= /v6.2 ================= */
 /* ================= v6.3: cari klien + grafik di PDF ================= */
-function cliPool(){var m={};REC.concat(isAdmin()&&ALL.loaded?ALL:[]).forEach(function(r){var k=ckey(r.d);if(!k)return;var t=(r.d.tglperiksa||'')+(r.d.jam||'');if(!m[k]||t>m[k].t)m[k]={t:t,r:r,n:0};m[k].n=(m[k].n||0)});
- REC.concat(isAdmin()&&ALL.loaded?ALL:[]).forEach(function(r){var k=ckey(r.d);if(m[k])m[k].n++});return Object.keys(m).map(function(k){return m[k]})}
+function cliPool(){var m={},seen={},src=REC.concat(isAdmin()&&ALL.loaded?ALL:[]).filter(function(r){if(seen[r.id])return false;seen[r.id]=1;return true});
+ src.forEach(function(r){var k=ckey(r.d);if(!k)return;var t=(r.d.tglperiksa||'')+(r.d.jam||'');if(!m[k]||t>m[k].t)m[k]={t:t,r:r,n:0}});
+ src.forEach(function(r){var k=ckey(r.d);if(m[k])m[k].n++});return Object.keys(m).map(function(k){return m[k]})}
 function cliSearch(){var q=($('cliSearch').value||'').toLowerCase().trim();if(q.length<2){$('cliList').innerHTML='';return}
  var go2=function(){var L=cliPool().filter(function(x){return ((x.r.d.nama||'')+' '+(x.r.d.no||'')).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,8);
   $('cliList').innerHTML=L.length?L.map(function(x){var d=x.r.d;return '<button type="button" class="ci" onclick="pickCli(\''+x.r.id+'\')"><b>'+esc(d.nama||'(tanpa nama)')+'</b>'+(d.no?' · '+esc(d.no):'')+'<br><small>'+(d.r_jk||'-')+' · '+(d.usia||'-')+' th · terakhir '+(d.tglperiksa||'-')+' · '+x.n+' pemeriksaan'+(x.r.by&&ME&&x.r.by!==ME.username?' · akun '+esc(x.r.by):'')+'</small></button>'}).join(''):'<p class="mut" style="margin:6px 0 0">Tidak ditemukan. Bila klien baru, isi identitas di bawah.</p>'};
@@ -1518,6 +1519,7 @@ function saveRecord(){
  if(miss.length){toast('Skrining awal wajib diisi: '+miss.join(', '));go('vital');return}
  var rec=buildRec();
  var i=REC.findIndex(function(r){return r.id===rec.id});if(i>=0)REC[i]=rec;else REC.unshift(rec);
+ if(ALL.loaded){var ra=Object.assign({},rec,{_uid:ME.uid});var j=ALL.findIndex(function(r){return r.id===rec.id});if(j>=0)ALL[j]=ra;else ALL.unshift(ra)}
  editingId=rec.id;saveDraft();
  Cloud.save(rec).then(function(st){toast(st==='synced'?'Data tersimpan ke akun':'Offline: data disimpan di HP, akan terkirim otomatis saat online')}).catch(function(e){toast('Gagal menyimpan: '+e.message)});
 }
@@ -1529,11 +1531,11 @@ function curList(){return VIEW==='all'?ALL:REC}
 function setView(){VIEW=radio('recView')||'mine';if(VIEW==='all'&&!ALL.loaded){$('recList').innerHTML='<p class="mut">Memuat data semua akun…</p>';
  Cloud.listAll().then(function(l){ALL=l.sort(function(x,y){return x.saved<y.saved?1:-1});ALL.loaded=true;drawRecs()}).catch(function(e){$('recList').innerHTML='<p class="err">'+esc(e.message)+(/ditolak/.test(e.message)?' Pastikan aturan admin sudah ditambahkan di Firestore Rules.':'')+'</p>'});return}
  drawRecs()}
-function openRec(id,own){var list=own===false?ALL:REC;var r=list.find(function(x){return x.id===id});if(!r)return;
+function openRec(id,own){var list=own===false?ALL:REC.concat(ALL);var r=list.find(function(x){return x.id===id});if(!r)return;
  var mine=own!==false;
  if(mine){FOREIGN=null;editingId=id;fill(r.d);saveDraft();go('identitas');toast('Data dibuka untuk diedit');return}
  FOREIGN=r.by||'lain';editingId=null;fill(r.d);go('identitas');toast('Mode lihat: data milik akun '+FOREIGN+' (bisa dilihat & dicetak, tidak bisa diubah)')}
-function delRec(id){if(!confirm('Hapus data ini dari akun?'))return;REC=REC.filter(function(x){return x.id!==id});if(editingId===id)editingId=null;drawRecs();
+function delRec(id){if(!confirm('Hapus data ini dari akun?'))return;REC=REC.filter(function(x){return x.id!==id});if(ALL.loaded){var L=ALL.loaded;ALL=ALL.filter(function(x){return x.id!==id});ALL.loaded=L}if(editingId===id)editingId=null;drawRecs();
  Cloud.remove(id).catch(function(e){toast('Gagal menghapus: '+e.message)})}
 function renderRecs(force){
  if(!ME)return;
