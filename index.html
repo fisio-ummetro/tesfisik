@@ -154,7 +154,7 @@ nav button{color:#b9c6e6}
 </div></div>
 <nav id="tabs">
   <button data-t="identitas" class="on">Identitas</button>
-  <button data-t="vital">Tanda Vital</button>
+  <button data-t="vital">Skrining Awal</button>
   <button data-t="grip">Hand Grip</button>
   <button data-t="sr">Sit &amp; Reach</button>
   <button data-t="bia">Komposisi Tubuh</button>
@@ -206,7 +206,6 @@ nav button{color:#b9c6e6}
   <label>Alamat (jalan, dusun, RT/RW, no. rumah)</label><input id="alamat">
   <label>No. HP (opsional)</label><input id="hp" type="tel" inputmode="tel">
   <label>Pekerjaan / aktivitas olahraga</label><input id="pekerjaan">
-  <label>Riwayat penyakit / cedera</label><textarea id="riwayat"></textarea>
   <div class="row">
    <div><label>Tanggal pemeriksaan</label><input id="tglperiksa" type="date"></div>
    <div><label>Jam</label><input id="jam" type="time"></div>
@@ -249,7 +248,13 @@ nav button{color:#b9c6e6}
 <!-- TANDA VITAL -->
 <section id="vital">
  <div class="card">
-  <h2>Tanda Vital – Skrining Awal</h2>
+  <h2>Skrining Awal <span class="tag t-warn">wajib</span></h2>
+  <p class="mut">Wajib diisi untuk setiap klien sebelum tes fisik. Kolom bertanda * harus terisi agar data bisa disimpan.</p>
+  <h3>Anamnesis singkat</h3>
+  <label>Keluhan utama *</label><textarea id="keluhan" placeholder="Tulis &quot;Tidak ada keluhan&quot; bila tidak ada"></textarea>
+  <label>Riwayat penyakit / cedera</label><textarea id="riwayat"></textarea>
+  <label>Riwayat penyakit keluarga</label><textarea id="riwKel" placeholder="mis. hipertensi, diabetes, penyakit jantung, stroke"></textarea>
+  <h3>Tanda vital</h3>
   <p class="mut">Diukur sebelum tes fisik. Klien duduk tenang ± 5 menit, tidak merokok/minum kopi/olahraga 30 menit sebelumnya.</p>
   <details><summary>Prosedur</summary><ol>
    <li><b>Tekanan darah:</b> duduk bersandar, kaki menapak, lengan disangga setinggi jantung, manset sesuai ukuran lengan. Ukur 2 kali selang 1–2 menit; aplikasi memakai rata-ratanya.</li>
@@ -261,18 +266,18 @@ nav button{color:#b9c6e6}
    <div><label>Posisi</label><select id="tvPos"><option value="">–</option><option>Duduk</option><option>Berbaring</option><option>Berdiri</option></select></div>
    <div><label>Lengan</label><select id="tvLengan"><option value="">–</option><option>Kanan</option><option>Kiri</option></select></div>
   </div>
-  <h3>Tekanan darah (mmHg)</h3>
+  <h3>Tekanan darah (mmHg) *</h3>
   <div class="row3"><span></span><span class="h">Sistolik</span><span class="h">Diastolik</span>
    <span>1</span><input id="tvS1" type="number" inputmode="numeric"><input id="tvD1" type="number" inputmode="numeric">
    <span>2</span><input id="tvS2" type="number" inputmode="numeric"><input id="tvD2" type="number" inputmode="numeric">
   </div>
   <div class="row">
-   <div><label>Nadi (x/menit)</label><input id="tvHR" type="number" inputmode="numeric"></div>
+   <div><label>Nadi (x/menit) *</label><input id="tvHR" type="number" inputmode="numeric"></div>
    <div><label>Irama nadi</label><select id="tvIrama"><option value="">–</option><option>Teratur</option><option>Tidak teratur</option></select></div>
   </div>
   <div class="row">
-   <div><label>Pernapasan (x/menit)</label><input id="tvRR" type="number" inputmode="numeric"></div>
-   <div><label>Suhu (°C)</label><input id="tvSuhu" type="number" inputmode="decimal" step="0.1"></div>
+   <div><label>Pernapasan (x/menit) *</label><input id="tvRR" type="number" inputmode="numeric"></div>
+   <div><label>Suhu (°C) *</label><input id="tvSuhu" type="number" inputmode="decimal" step="0.1"></div>
   </div>
   <label>Lokasi pengukuran suhu</label><select id="tvRute"><option value="">–</option><option>Aksila</option><option>Oral</option><option>Timpani</option><option>Dahi (inframerah)</option></select>
   <div class="res" id="tvRes">Isi tekanan darah, nadi, pernapasan, dan suhu.</div>
@@ -736,9 +741,9 @@ nav button{color:#b9c6e6}
 
 <script>
 var $=function(id){return document.getElementById(id)};
-var TESTS=[{id:'vital',cb:'tVit',label:'Tanda Vital (skrining awal)',short:'TTV'},{id:'grip',cb:'tGrip',label:'Hand Grip Strength Test',short:'Grip'},{id:'sr',cb:'tSR',label:'Sit and Reach Test',short:'S&R'},{id:'bia',cb:'tBIA',label:'Komposisi Tubuh (OnPoint Axis)',short:'BIA'},{id:'sko',cb:'tSko',label:'Scoliometer',short:'Skoliosis'},{id:'mwt',cb:'tMwt',label:'6 Minute Walk Test',short:'6MWT'},{id:'sft',cb:'tSft',label:'Senior Fitness Test (Rikli & Jones)',short:'SFT'},{id:'sppb',cb:'tSppb',label:'SPPB + kecepatan jalan + 5× chair stand',short:'SPPB'},{id:'bbs',cb:'tBbs',label:'Berg Balance Scale',short:'BBS'},{id:'tug',cb:'tTug',label:'Timed Up and Go (TUG)',short:'TUG'},{id:'fesi',cb:'tFes',label:'Short FES-I (kekhawatiran jatuh)',short:'FES-I'},{id:'mmt',cb:'tMmt',label:'Manual Muscle Testing (MMT)',short:'MMT'},{id:'odi',cb:'tOdi',label:'Oswestry Disability Index (ODI)',short:'ODI'}];
+var TESTS=[{id:'vital',cb:'tVit',label:'Skrining Awal (wajib): anamnesis singkat + tanda vital',short:'Skrining'},{id:'grip',cb:'tGrip',label:'Hand Grip Strength Test',short:'Grip'},{id:'sr',cb:'tSR',label:'Sit and Reach Test',short:'S&R'},{id:'bia',cb:'tBIA',label:'Komposisi Tubuh (OnPoint Axis)',short:'BIA'},{id:'sko',cb:'tSko',label:'Scoliometer',short:'Skoliosis'},{id:'mwt',cb:'tMwt',label:'6 Minute Walk Test',short:'6MWT'},{id:'sft',cb:'tSft',label:'Senior Fitness Test (Rikli & Jones)',short:'SFT'},{id:'sppb',cb:'tSppb',label:'SPPB + kecepatan jalan + 5× chair stand',short:'SPPB'},{id:'bbs',cb:'tBbs',label:'Berg Balance Scale',short:'BBS'},{id:'tug',cb:'tTug',label:'Timed Up and Go (TUG)',short:'TUG'},{id:'fesi',cb:'tFes',label:'Short FES-I (kekhawatiran jatuh)',short:'FES-I'},{id:'mmt',cb:'tMmt',label:'Manual Muscle Testing (MMT)',short:'MMT'},{id:'odi',cb:'tOdi',label:'Oswestry Disability Index (ODI)',short:'ODI'}];
 var TABS=['identitas','vital','grip','sr','bia','sko','hasil','data'];
-(function(){document.getElementById('selList').innerHTML=TESTS.map(function(t){return '<label class="chk"><input type="checkbox" id="'+t.cb+'" onchange="setTests(selTests())">'+t.label+'</label>'}).join('')})();
+(function(){document.getElementById('selList').innerHTML=TESTS.map(function(t){return '<label class="chk"><input type="checkbox" id="'+t.cb+'"'+(t.id==='vital'?' checked disabled':'')+' onchange="setTests(selTests())">'+t.label+'</label>'}).join('')})();
 /* ================= TES TAMBAHAN: 6MWT, BBS, TUG, MMT, ODI ================= */
 var BBS_ITEMS=[
  ['Duduk ke berdiri',['Butuh bantuan sedang–maksimal untuk berdiri','Butuh bantuan minimal untuk berdiri atau menstabilkan','Mampu berdiri dengan tangan setelah beberapa kali mencoba','Mampu berdiri mandiri menggunakan tangan','Mampu berdiri tanpa tangan dan stabil mandiri']],
@@ -1011,7 +1016,7 @@ function fittPlan(o){
  var r={rows:[],pri:[],notes:[],stop:'',prog:''};
  var anyTest=selTests().filter(function(t){return t!=='vital'}).length;
  if(has('vital')&&o.tvClear==='Tunda tes fisik'){r.stop='Tunda latihan dan tes berat: '+(o.tvStop||[]).join(', ')+'. Rujuk/konsultasikan sebelum memulai program.';return r}
- if(!anyTest&&!has('vital'))return r;
+ if(!anyTest)return r;
  var s=has('sft')?(o.sft||{}):{};function low(k){return s[k]&&s[k].c&&s[k].c.low}
  var H=has,sp=H('sppb'),tg=H('tug')&&o.tug!=null;
  var str=(H('grip')&&o.gripLow)||o.sarko||low('cs')||low('ac')||(sp&&o.csLow)||(H('mmt')&&o.mmtWeak&&o.mmtWeak.length>0);
@@ -1042,9 +1047,9 @@ function fittHTML(f){if(f.stop)return '<div class="vflag" style="background:#FBE
  (f.notes.length?'<div class="res" style="background:#FFF4E0"><b>Perhatian:</b><br>'+f.notes.join('<br>')+'</div>':'')+'<p class="mut">Progresi: '+f.prog+'</p><div class="basis">'+basisBlock('fitt')+'</div>'}
 /* ---------- kasus latihan (fiktif) ---------- */
 var KASUS=[
- {n:'Kasus 1 – Lansia aktif, kebugaran baik',d:{no:'KASUS-1',nama:'[KASUS] Ibu Sri',r_jk:'P',usia:'64',tb:'155',dominan:'Kanan',kab:'Kota Metro',kec:'Metro Pusat',riwayat:'Senam lansia 3x/minggu, tidak ada keluhan',tVit:true,tGrip:true,tSR:false,tBIA:true,tSft:true,tSppb:true,tFes:true,tvPos:'Duduk',tvS1:'124',tvD1:'78',tvS2:'120',tvD2:'76',tvHR:'72',tvIrama:'Teratur',tvRR:'16',tvSuhu:'36.4',tvRute:'Aksila',gr1:'23',gr2:'24',gr3:'23.5',gl1:'21',gl2:'22',gl3:'21.5',r_gripMode:'max',bb:'54',smi:'6.1',sftCs:'16',sftAc:'18',sftSt:'98',sftUg:'5.2',sftCsr:'6',sftBs:'1',spSide:'10',spSemi:'10',spTand:'10',spGLen:'4',spG1:'3.6',spG2:'3.4',spCs:'9.8',fes1:'1',fes2:'1',fes3:'1',fes4:'2',fes5:'1',fes6:'1',fes7:'1'}},
- {n:'Kasus 2 – Pra-frailty dengan risiko jatuh',d:{no:'KASUS-2',nama:'[KASUS] Bapak Darmo',r_jk:'L',usia:'76',tb:'162',dominan:'Kanan',kab:'Lampung Timur',riwayat:'Pernah jatuh 1x dalam 6 bulan terakhir, hipertensi terkontrol obat',tVit:true,tGrip:true,tSft:true,tSppb:true,tTug:true,tBbs:false,tFes:true,tvPos:'Duduk',tvS1:'142',tvD1:'86',tvS2:'138',tvD2:'84',tvHR:'80',tvIrama:'Teratur',tvRR:'18',tvSuhu:'36.6',tvRute:'Aksila',gr1:'26',gr2:'27',gr3:'26.5',gl1:'24',gl2:'25',gl3:'24',r_gripMode:'max',sftCs:'9',sftAc:'12',sftSt:'70',sftUg:'8.1',sftCsr:'-12',sftBs:'-25',spSide:'10',spSemi:'10',spTand:'4.5',spGLen:'4',spG1:'5.4',spG2:'5.1',spCs:'15.2',tug1:'14.8',tug2:'15.6',tug3:'15.3',r_tugMode:'mean',tugo2:true,tugo4:true,fes1:'2',fes2:'3',fes3:'2',fes4:'3',fes5:'3',fes6:'3',fes7:'2'}},
- {n:'Kasus 3 – Sarkopenia, berat badan kurang',d:{no:'KASUS-3',nama:'[KASUS] Ibu Aminah',r_jk:'P',usia:'81',tb:'148',dominan:'Kanan',kab:'Lampung Tengah',riwayat:'Nafsu makan menurun, lebih banyak di rumah',tVit:true,tGrip:true,tBIA:true,tSppb:true,tTug:true,tFes:true,tvPos:'Duduk',tvS1:'118',tvD1:'72',tvS2:'116',tvD2:'70',tvHR:'84',tvIrama:'Teratur',tvRR:'18',tvSuhu:'36.2',tvRute:'Aksila',gr1:'13',gr2:'14',gr3:'13.5',gl1:'12',gl2:'12.5',gl3:'12',r_gripMode:'max',bb:'39',smi:'5.0',spSide:'10',spSemi:'6',spTand:'',spGLen:'4',spG1:'7.9',spG2:'7.6',spCs:'19.5',tug1:'21.5',tug2:'20.8',tug3:'21.0',r_tugMode:'mean',tugo1:true,tugo3:true,tugo5:true,fes1:'2',fes2:'3',fes3:'3',fes4:'4',fes5:'4',fes6:'4',fes7:'3'}}
+ {n:'Kasus 1 – Lansia aktif, kebugaran baik',d:{no:'KASUS-1',nama:'[KASUS] Ibu Sri',r_jk:'P',usia:'64',tb:'155',dominan:'Kanan',kab:'Kota Metro',kec:'Metro Pusat',keluhan:'Tidak ada keluhan, ingin tahu tingkat kebugaran',riwayat:'Senam lansia 3x/minggu, tidak ada keluhan',tVit:true,tGrip:true,tSR:false,tBIA:true,tSft:true,tSppb:true,tFes:true,tvPos:'Duduk',tvS1:'124',tvD1:'78',tvS2:'120',tvD2:'76',tvHR:'72',tvIrama:'Teratur',tvRR:'16',tvSuhu:'36.4',tvRute:'Aksila',gr1:'23',gr2:'24',gr3:'23.5',gl1:'21',gl2:'22',gl3:'21.5',r_gripMode:'max',bb:'54',smi:'6.1',sftCs:'16',sftAc:'18',sftSt:'98',sftUg:'5.2',sftCsr:'6',sftBs:'1',spSide:'10',spSemi:'10',spTand:'10',spGLen:'4',spG1:'3.6',spG2:'3.4',spCs:'9.8',fes1:'1',fes2:'1',fes3:'1',fes4:'2',fes5:'1',fes6:'1',fes7:'1'}},
+ {n:'Kasus 2 – Pra-frailty dengan risiko jatuh',d:{no:'KASUS-2',nama:'[KASUS] Bapak Darmo',r_jk:'L',usia:'76',tb:'162',dominan:'Kanan',kab:'Lampung Timur',keluhan:'Merasa goyah saat berjalan dan takut jatuh',riwKel:'Hipertensi (ayah)',riwayat:'Pernah jatuh 1x dalam 6 bulan terakhir, hipertensi terkontrol obat',tVit:true,tGrip:true,tSft:true,tSppb:true,tTug:true,tBbs:false,tFes:true,tvPos:'Duduk',tvS1:'142',tvD1:'86',tvS2:'138',tvD2:'84',tvHR:'80',tvIrama:'Teratur',tvRR:'18',tvSuhu:'36.6',tvRute:'Aksila',gr1:'26',gr2:'27',gr3:'26.5',gl1:'24',gl2:'25',gl3:'24',r_gripMode:'max',sftCs:'9',sftAc:'12',sftSt:'70',sftUg:'8.1',sftCsr:'-12',sftBs:'-25',spSide:'10',spSemi:'10',spTand:'4.5',spGLen:'4',spG1:'5.4',spG2:'5.1',spCs:'15.2',tug1:'14.8',tug2:'15.6',tug3:'15.3',r_tugMode:'mean',tugo2:true,tugo4:true,fes1:'2',fes2:'3',fes3:'2',fes4:'3',fes5:'3',fes6:'3',fes7:'2'}},
+ {n:'Kasus 3 – Sarkopenia, berat badan kurang',d:{no:'KASUS-3',nama:'[KASUS] Ibu Aminah',r_jk:'P',usia:'81',tb:'148',dominan:'Kanan',kab:'Lampung Tengah',keluhan:'Badan terasa lemas, sulit bangun dari kursi',riwKel:'Diabetes (ibu)',riwayat:'Nafsu makan menurun, lebih banyak di rumah',tVit:true,tGrip:true,tBIA:true,tSppb:true,tTug:true,tFes:true,tvPos:'Duduk',tvS1:'118',tvD1:'72',tvS2:'116',tvD2:'70',tvHR:'84',tvIrama:'Teratur',tvRR:'18',tvSuhu:'36.2',tvRute:'Aksila',gr1:'13',gr2:'14',gr3:'13.5',gl1:'12',gl2:'12.5',gl3:'12',r_gripMode:'max',bb:'39',smi:'5.0',spSide:'10',spSemi:'6',spTand:'',spGLen:'4',spG1:'7.9',spG2:'7.6',spCs:'19.5',tug1:'21.5',tug2:'20.8',tug3:'21.0',r_tugMode:'mean',tugo1:true,tugo3:true,tugo5:true,fes1:'2',fes2:'3',fes3:'3',fes4:'4',fes5:'4',fes6:'4',fes7:'3'}}
 ];
 (function(){$('kasusSel').innerHTML='<option value="">– pilih kasus –</option>'+KASUS.map(function(k,i){return '<option value="'+i+'">'+k.n+'</option>'}).join('')})();
 function loadKasus(){var i=$('kasusSel').value;if(i===''){toast('Pilih kasus dulu');return}
@@ -1080,10 +1085,10 @@ function setAddr(kab,kec,kel){$('kab').value=kab||'';fillKec();$('kec').value=ke
 function alamatLengkap(){var a=[$('alamat').value,$('kel').value&&('Kel./Desa '+$('kel').value),$('kec').value&&('Kec. '+$('kec').value),$('kab').value,$('kab').value?'Lampung':''].filter(function(x){return x});return a.join(', ')}
 function fixNav(){var h=document.querySelector('header');document.getElementById('tabs').style.top=h.offsetHeight+'px'}
 window.addEventListener('resize',fixNav);setTimeout(fixNav,0);document.querySelector('.hlogo').addEventListener('load',fixNav);
-function selTests(){return TESTS.filter(function(t){return $(t.cb).checked}).map(function(t){return t.id})}
+function selTests(){$('tVit').checked=true;return TESTS.filter(function(t){return $(t.cb).checked}).map(function(t){return t.id})}
 function has(id){return selTests().indexOf(id)>=0}
 function newFormTests(all){if(!ME)return all;var lt=load('lastTests_'+ME.uid,all).slice();if(lt.indexOf('vital')<0&&!load('vitIntro_'+ME.uid,0)){lt.unshift('vital');store('vitIntro_'+ME.uid,1)}return lt}
-function setTests(a,silent){TESTS.forEach(function(t){$(t.cb).checked=a.indexOf(t.id)>=0});updateTabs();if(!silent){calc();saveDraft()}}
+function setTests(a,silent){TESTS.forEach(function(t){$(t.cb).checked=t.id==='vital'||a.indexOf(t.id)>=0});updateTabs();if(!silent){calc();saveDraft()}}
 function updateTabs(){var sel=selTests();TABS=['identitas'].concat(sel).concat(['hasil','data']);
  document.querySelectorAll('#tabs button').forEach(function(b){b.style.display=TABS.indexOf(b.dataset.t)>=0?'':'none'});
  if(ME)store('lastTests_'+ME.uid,sel);
@@ -1330,7 +1335,8 @@ function buildRec(){
 function saveRecord(){
  if(FOREIGN){toast('Data ini milik akun '+FOREIGN+'. Admin hanya dapat melihat/mencetak; perubahan dilakukan oleh akun pemiliknya.');return}
  var d=collect();if(!d.nama&&!d.no){toast('Isi nama atau no. responden dulu');go('identitas');return}
- if(!selTests().length){toast('Pilih minimal satu tes yang dilakukan');go('identitas');return}
+ var miss=[];if(!d.keluhan||!d.keluhan.trim())miss.push('keluhan utama');if(!d.tvS1||!d.tvD1)miss.push('tekanan darah');if(!d.tvHR)miss.push('nadi');if(!d.tvRR)miss.push('pernapasan');if(!d.tvSuhu)miss.push('suhu');
+ if(miss.length){toast('Skrining awal wajib diisi: '+miss.join(', '));go('vital');return}
  var rec=buildRec();
  var i=REC.findIndex(function(r){return r.id===rec.id});if(i>=0)REC[i]=rec;else REC.unshift(rec);
  editingId=rec.id;saveDraft();
@@ -1377,7 +1383,7 @@ function uploadLegacy(){var a=legacyRecs();if(!a.length)return;if(!confirm('Pind
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 /* ---------- export ---------- */
-var CSV_COLS=[['no','No'],['nama','Nama'],['r_jk','JK'],['tgllahir','Tgl lahir'],['usia','Usia'],['tb','TB (cm)'],['dominan','Dominan'],['prov','Provinsi'],['kab','Kab/Kota'],['kec','Kecamatan'],['kel','Kel/Desa'],['alamat','Alamat'],['hp','No HP'],['pekerjaan','Pekerjaan'],['riwayat','Riwayat'],['tglperiksa','Tgl periksa'],['jam','Jam'],['pemeriksa','Pemeriksa'],['$$by','Akun'],
+var CSV_COLS=[['no','No'],['nama','Nama'],['r_jk','JK'],['tgllahir','Tgl lahir'],['usia','Usia'],['tb','TB (cm)'],['dominan','Dominan'],['prov','Provinsi'],['kab','Kab/Kota'],['kec','Kecamatan'],['kel','Kel/Desa'],['alamat','Alamat'],['hp','No HP'],['pekerjaan','Pekerjaan'],['keluhan','Keluhan utama'],['riwayat','Riwayat penyakit'],['riwKel','Riwayat keluarga'],['tglperiksa','Tgl periksa'],['jam','Jam'],['pemeriksa','Pemeriksa'],['$$by','Akun'],
  ['tvPos','TTV posisi'],['tvLengan','TTV lengan'],['tvS1','Sistol 1'],['tvD1','Diastol 1'],['tvS2','Sistol 2'],['tvD2','Diastol 2'],['$tvS','Sistol rata2'],['$tvD','Diastol rata2'],['$tvBP','Kat. TD (AHA 2025)'],['tvHR','Nadi'],['tvIrama','Irama nadi'],['$tvHRc','Kat. nadi'],['tvRR','Pernapasan'],['$tvRRc','Kat. napas'],['tvSuhu','Suhu'],['tvRute','Lokasi suhu'],['$tvTc','Kat. suhu'],['$tvClear','Kelayakan tes'],['tvCat','Catatan TTV'],
  ['gripAlat','Dinamometer'],['gr1','Grip R1'],['gr2','Grip R2'],['gr3','Grip R3'],['gl1','Grip L1'],['gl2','Grip L2'],['gl3','Grip L3'],['r_gripMode','Mode grip'],['$gR','Grip kanan'],['$gRc','Kat. kanan'],['$gL','Grip kiri'],['$gLc','Kat. kiri'],['$awgs','AWGS 2025'],
  ['$srMetode','SR metode'],['srOffset','SR offset'],['sr1','SR1'],['sr2','SR2'],['sr3','SR3'],['$sr','SR terbaik'],['$src','Kat. SR'],
@@ -1422,8 +1428,8 @@ function doPrint(){
  var sk=[['sk1','Nyeri/cedera akut tangan–pergelangan'],['sk2','Nyeri punggung bawah akut/HNP'],['sk3','Pasca operasi < 3 bulan'],['sk4','Hipertensi tidak terkontrol'],['sk5','Alat pacu jantung/implan'],['sk6','Hamil']].filter(function(x){return $(x[0]).checked}).map(function(x){return x[1]});
  var li=0;function L(){return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[li++]+'. '}
  var h='<div style="text-align:center"><img src="logo.png" style="height:80px"></div><h1>PHYSIO-METRICS UM METRO</h1><div class="sub" style="margin-bottom:2px"><b>Lembar Hasil Pemeriksaan Fisik</b></div><div class="sub">'+TESTS.filter(function(t){return has(t.id)}).map(function(t){return t.label}).join(' · ')+'<br>Prodi D3 Fisioterapi – FIKes Universitas Muhammadiyah Metro</div>'+
- '<h2>'+L()+'Identitas Klien</h2><table>'+tr('No. Responden/RM',v('no'))+tr('Nama',v('nama'))+tr('Jenis kelamin',s==='L'?'Laki-laki':s==='P'?'Perempuan':'–')+tr('Tanggal lahir / Usia',v('tgllahir')+' / '+v('usia')+' th')+tr('Alamat',esc(alamatLengkap())||'–')+tr('No. HP',v('hp'))+tr('Tinggi badan',v('tb')+' cm')+tr('Tangan dominan',v('dominan'))+tr('Pekerjaan/olahraga',v('pekerjaan'))+tr('Riwayat',v('riwayat'))+tr('Tanggal & jam',v('tglperiksa')+' '+v('jam'))+tr('Pemeriksa',v('pemeriksa'))+tr('Skrining keamanan',sk.length?sk.join(', '):'Tidak ada')+'</table>'+
- (has('vital')?'<h2>'+L()+'Tanda Vital (Skrining Awal)</h2><table><tr><th>Parameter</th><th>Hasil</th><th>Kategori</th></tr>'+[['Tekanan darah ('+($('tvPos').value||'duduk').toLowerCase()+(($('tvLengan').value)?', lengan '+$('tvLengan').value.toLowerCase():'')+')',(o.tvS==null||o.tvD==null?'–':Math.round(o.tvS)+'/'+Math.round(o.tvD)+' mmHg')+' <span style="font-size:9pt">('+v('tvS1')+'/'+v('tvD1')+'; '+v('tvS2')+'/'+v('tvD2')+')</span>',k(o.tvBP)],['Nadi',(o.tvHR==null?'–':o.tvHR+' x/menit')+(($('tvIrama').value)?', '+$('tvIrama').value.toLowerCase():''),k(o.tvHRc)],['Pernapasan',o.tvRR==null?'–':o.tvRR+' x/menit',k(o.tvRRc)],['Suhu',(o.tvT==null?'–':f1(o.tvT)+' °C')+(($('tvRute').value)?' ('+$('tvRute').value.toLowerCase()+')':''),k(o.tvTc)]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table><p>Kelayakan melanjutkan tes: <b>'+(o.tvClear||'–')+'</b>'+(o.tvStop.length?' ('+o.tvStop.join(', ')+')':o.tvWarn.length?' ('+o.tvWarn.join(', ')+')':'')+'. Catatan: '+v('tvCat')+'</p>':'')+
+ '<h2>'+L()+'Identitas Klien</h2><table>'+tr('No. Responden/RM',v('no'))+tr('Nama',v('nama'))+tr('Jenis kelamin',s==='L'?'Laki-laki':s==='P'?'Perempuan':'–')+tr('Tanggal lahir / Usia',v('tgllahir')+' / '+v('usia')+' th')+tr('Alamat',esc(alamatLengkap())||'–')+tr('No. HP',v('hp'))+tr('Tinggi badan',v('tb')+' cm')+tr('Tangan dominan',v('dominan'))+tr('Pekerjaan/olahraga',v('pekerjaan'))+tr('Tanggal & jam',v('tglperiksa')+' '+v('jam'))+tr('Pemeriksa',v('pemeriksa'))+tr('Skrining keamanan',sk.length?sk.join(', '):'Tidak ada')+'</table>'+
+ (has('vital')?'<h2>'+L()+'Skrining Awal</h2><table>'+tr('Keluhan utama',v('keluhan'))+tr('Riwayat penyakit / cedera',v('riwayat'))+tr('Riwayat penyakit keluarga',v('riwKel'))+'</table><table><tr><th>Parameter</th><th>Hasil</th><th>Kategori</th></tr>'+[['Tekanan darah ('+($('tvPos').value||'duduk').toLowerCase()+(($('tvLengan').value)?', lengan '+$('tvLengan').value.toLowerCase():'')+')',(o.tvS==null||o.tvD==null?'–':Math.round(o.tvS)+'/'+Math.round(o.tvD)+' mmHg')+' <span style="font-size:9pt">('+v('tvS1')+'/'+v('tvD1')+'; '+v('tvS2')+'/'+v('tvD2')+')</span>',k(o.tvBP)],['Nadi',(o.tvHR==null?'–':o.tvHR+' x/menit')+(($('tvIrama').value)?', '+$('tvIrama').value.toLowerCase():''),k(o.tvHRc)],['Pernapasan',o.tvRR==null?'–':o.tvRR+' x/menit',k(o.tvRRc)],['Suhu',(o.tvT==null?'–':f1(o.tvT)+' °C')+(($('tvRute').value)?' ('+$('tvRute').value.toLowerCase()+')':''),k(o.tvTc)]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table><p>Kelayakan melanjutkan tes: <b>'+(o.tvClear||'–')+'</b>'+(o.tvStop.length?' ('+o.tvStop.join(', ')+')':o.tvWarn.length?' ('+o.tvWarn.join(', ')+')':'')+'. Catatan: '+v('tvCat')+'</p>':'')+
  (has('grip')?'<h2>'+L()+'Hand Grip Strength Test</h2><table><tr><th>Percobaan</th><th>Kanan (kg)</th><th>Kiri (kg)</th></tr>'+[1,2,3].map(function(i){return '<tr><td>'+i+'</td><td>'+v('gr'+i)+'</td><td>'+v('gl'+i)+'</td></tr>'}).join('')+
  '<tr><td><b>'+(radio('gripMode')==='mean'?'Rata-rata':'Tertinggi')+'</b></td><td><b>'+f1(o.gR)+'</b> ('+k(o.gRc)+')</td><td><b>'+f1(o.gL)+'</b> ('+k(o.gLc)+')</td></tr></table>'+
  (o.awgs?'<p>Kekuatan genggam (AWGS 2025): '+o.awgs+'</p>':'')+'<p>Alat: '+v('gripAlat')+'. Catatan: '+v('gripCat')+'</p>':'')+
