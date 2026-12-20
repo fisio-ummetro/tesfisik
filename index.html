@@ -338,11 +338,21 @@ nav button{color:#b9c6e6}
   <div class="seg"><label><input type="radio" name="gripMode" value="max" checked><span>Tertinggi</span></label><label><input type="radio" name="gripMode" value="mean"><span>Rata-rata</span></label></div>
   <div class="res" id="gripRes">Isi jenis kelamin, usia, dan hasil percobaan.</div>
   <label>Catatan</label><textarea id="gripCat"></textarea>
-  <details><summary>Lihat ambang kekuatan genggam</summary>
+  <details><summary>Lihat norma kekuatan genggam (dewasa dan lansia)</summary>
+   <p><b>A. Pra-lansia dan lansia (≥ 50 th) – ambang AWGS 2025</b></p>
    <table><tr><th>Usia</th><th>Laki-laki</th><th>Perempuan</th></tr>
    <tr><td>50–64 th</td><td>&lt; 34 kg</td><td>&lt; 20 kg</td></tr>
    <tr><td>≥ 65 th</td><td>&lt; 28 kg</td><td>&lt; 18 kg</td></tr></table>
-   <p class="mut">Di bawah ambang = kekuatan genggam rendah (AWGS 2025). Untuk usia &lt; 50 tahun tidak ada ambang AWGS; bandingkan dengan persentil norma internasional Tomkinson dkk. (2025).</p></details>
+   <p class="mut">Di bawah ambang = kekuatan genggam rendah (dasar penilaian sarkopenia).</p>
+   <p><b>B. Dewasa (20–49 th) – persentil Asia (Grgic dkk. 2026), kg</b></p>
+   <table><tr><th>Usia</th><th>L P20</th><th>L P50</th><th>L P80</th><th>P P20</th><th>P P50</th><th>P P80</th></tr>
+   <tr><td>20–24</td><td>34</td><td>40</td><td>47</td><td>20</td><td>25</td><td>30</td></tr>
+   <tr><td>25–29</td><td>35</td><td>41</td><td>48</td><td>20</td><td>25</td><td>30</td></tr>
+   <tr><td>30–34</td><td>35</td><td>42</td><td>49</td><td>20</td><td>25</td><td>30</td></tr>
+   <tr><td>35–39</td><td>35</td><td>42</td><td>48,9</td><td>20</td><td>25</td><td>30</td></tr>
+   <tr><td>40–44</td><td>33</td><td>41</td><td>48</td><td>19</td><td>24</td><td>29</td></tr>
+   <tr><td>45–49</td><td>29,5</td><td>36</td><td>43,5</td><td>18,5</td><td>23,5</td><td>28,5</td></tr></table>
+   <p class="mut">&lt; P20 = di bawah norma; P20–P80 = rata-rata; &gt; P80 = di atas rata-rata. Untuk usia ≥ 50 th, posisi persentil Asia ditampilkan sebagai informasi tambahan.</p></details>
   <div class="basis" data-basis="grip"></div>
  </div>
 </section>
@@ -1143,7 +1153,7 @@ function domains(o){
  var D={kek:{n:'Kekuatan',x:[]},dt:{n:'Daya tahan',x:[]},flx:{n:'Fleksibilitas',x:[]},kes:{n:'Keseimbangan',x:[]},kom:{n:'Komposisi tubuh',x:[]}};
  function add(k,l,t){if(l)D[k].x.push({l:l,t:t})}
  var sf=o.sft||{};function sl(k){var x=sf[k];return x&&x.c&&x.c.r?(x.c.low?1:3):null}
- if(has('grip')){var gc=gripCut(sex(),age());if(gc!=null&&(o.gR!=null||o.gL!=null))add('kek',o.gripLow?1:3,'Hand grip')}
+ if(has('grip')){var gc=gripCut(sex(),age());if(gc!=null&&(o.gR!=null||o.gL!=null))add('kek',o.gripLow?1:3,'Hand grip');else{var gp=gripPct(Math.max(o.gR||0,o.gL||0),sex(),age());if(gp&&(o.gR!=null||o.gL!=null))add('kek',gp.c==='t-warn'?1:3,'Hand grip')}}
  if(has('sft')){add('kek',sl('cs'),'Chair stand');add('kek',sl('ac'),'Arm curl');add('dt',sl('st'),'2-minute step');add('flx',sl('csr'),'Chair sit-and-reach');add('flx',sl('bs'),'Back scratch');add('kes',sl('ug'),'8-ft up-and-go')}
  if(has('sppb')){if(o.spCsT!=null||$('spCsNo').checked)add('kek',o.csLow?1:3,'5× chair stand');if(o.sppb!=null)add('kes',o.sppb<=6?1:o.sppb<=9?2:3,'SPPB');if(o.spGS!=null)add('kes',o.spGS<0.8?1:o.spGS<1?2:3,'Kecepatan jalan')}
  if(has('mmt')&&o.mmtWeak)add('kek',o.mmtWeak.length?2:3,'MMT');
@@ -1278,10 +1288,16 @@ var cur='identitas', editingId=null;
 
 /* ---------- Hand grip: AWGS 2025 ---------- */
 function gripCut(sex,age){if(!sex||!age)return null;if(age>=65)return sex==='L'?28:18;if(age>=50)return sex==='L'?34:20;return null}
+/* Persentil Asia (Grgic dkk. 2026): [usia min, P20, P50, P80] */
+var HGS_ASIA={L:[[20,34,40,47],[25,35,41,48],[30,35,42,49],[35,35,42,48.9],[40,33,41,48],[45,29.5,36,43.5],[50,27.5,34.5,42],[55,26,33.5,41],[60,24.5,31,39],[65,22.5,29,36],[70,20.5,27.5,34],[75,20,26,32.5],[80,17.9,24,30],[85,15,21,27],[90,13.5,18.5,24]],
+ P:[[20,20,25,30],[25,20,25,30],[30,20,25,30],[35,20,25,30],[40,19,24,29],[45,18.5,23.5,28.5],[50,17,22,27],[55,16.5,21.5,27],[60,15.5,20,25],[65,14.5,19,24],[70,13.5,18,22.1],[75,12,16.8,21],[80,11,15,19.5],[85,10,14,18],[90,9,12,16]]};
+function gripNorm(sex,age){if(!sex||!age||age<20)return null;var t=HGS_ASIA[sex],r=t[0];for(var i=0;i<t.length;i++)if(age>=t[i][0])r=t[i];return r}
+function gripPct(v,sex,age){var r=gripNorm(sex,age);if(v==null||!r)return null;
+ if(v<r[1])return {k:'Di bawah norma (< P20)',c:'t-warn',r:r};if(v>r[3])return {k:'Di atas rata-rata (> P80)',c:'t-ok',r:r};return {k:'Rata-rata (P20–P80)',c:'t-ok',r:r}}
 function gripCat(v,sex,age){
  if(v==null||!sex||!age)return null;
  var c=gripCut(sex,age);
- if(c==null)return {k:'Tanpa ambang AWGS (< 50 th)',c:''};
+ if(c==null){var p=gripPct(v,sex,age);return p||{k:'Tanpa norma (< 20 th)',c:''}}
  return v<c?{k:'Rendah (< '+c+' kg)',c:'t-bad',cut:c}:{k:'Tidak rendah',c:'t-ok',cut:c};
 }
 /* ---------- Chair sit-and-reach: persentil Xu dkk. 2022 [usia min, P25, P50, P75] ---------- */
@@ -1317,6 +1333,7 @@ var REFS={
  bowen2024:'Bowen C. Clinical Nursing Skills. Houston (TX): OpenStax, Rice University; 2024.',
  ley2023:'Ley C, Heath F, Hastie T, Gao Z, Protsiv M, Parsonnet J. Defining usual oral temperature ranges in outpatients using an unsupervised learning algorithm. JAMA Intern Med. 2023;183(10):1128–1135. doi:10.1001/jamainternmed.2023.4291',
  awgs2025:'Chen LK, et al. A focus shift from sarcopenia to muscle health in the Asian Working Group for Sarcopenia 2025 Consensus Update. Nat Aging. 2025;5(11):2164–2175. doi:10.1038/s43587-025-01004-y',
+ grgic2026:'Grgic J, Tey SL, Huynh DTT, et al. Asian reference values for handgrip strength, gait speed, five-times-sit-to-stand test, muscle mass and calf circumference. J Cachexia Sarcopenia Muscle. 2026;17(1):e70216. doi:10.1002/jcsm.70216',
  tomkinson2025:'Tomkinson GR, Lang JJ, Rubín L, et al. International norms for adult handgrip strength: a systematic review of data on 2.4 million adults aged 20 to 100+ years from 69 countries and regions. J Sport Health Sci. 2025;14:101014. doi:10.1016/j.jshs.2024.101014',
  xu2022:'Xu J, Chen Y, Li J, Zhang H, Shi M, Meng H, Wang L. Normative values and integrated score of functional fitness among Chinese community-dwelling older adults in Suzhou. Front Physiol. 2022;13:1063888. doi:10.3389/fphys.2022.1063888',
  acsm2025:'American College of Sports Medicine; Ozemek C, Bonikowske AR, Christle JW, Gallo PM, editors. ACSM\'s Guidelines for Exercise Testing and Prescription. 12th ed. Philadelphia: Wolters Kluwer; 2025.',
@@ -1340,7 +1357,7 @@ var REFS={
 };
 var BASIS={
  vital:{refs:['aha2025','bowen2024','ley2023'],acuan:false,text:'Kategori tekanan darah AHA/ACC 2025: normal &lt; 120/&lt; 80; meningkat 120–129/&lt; 80; hipertensi derajat 1 130–139 atau 80–89; derajat 2 ≥ 140 atau ≥ 90; hipertensi berat &gt; 180/&gt; 120 mmHg. Nadi normal 60–100 x/menit, pernapasan 12–20 x/menit, suhu 36,1–37,2 °C, demam ≥ 37,8 °C, hipotermia &lt; 35 °C (Bowen 2024). Rentang suhu oral biasa pada dewasa 35,95–37,33 °C dan cenderung lebih rendah pada usia lanjut (Ley dkk. 2023).'},
- grip:{refs:['awgs2025','tomkinson2025'],acuan:false,text:'Batas kekuatan genggam rendah menurut AWGS 2025: (1) usia ≥ 65 tahun: laki-laki &lt; 28 kg, perempuan &lt; 18 kg; (2) usia 50–64 tahun: laki-laki &lt; 34 kg, perempuan &lt; 20 kg. Untuk usia di bawah 50 tahun, hasil dibandingkan dengan norma persentil internasional (Tomkinson dkk., 2025).'},
+ grip:{refs:['awgs2025','grgic2026','tomkinson2025'],acuan:false,text:'Interpretasi dipisah menurut kelompok usia. (1) Pra-lansia dan lansia, memakai ambang kekuatan genggam rendah AWGS 2025: usia ≥ 65 tahun, laki-laki &lt; 28 kg dan perempuan &lt; 18 kg; usia 50–64 tahun, laki-laki &lt; 34 kg dan perempuan &lt; 20 kg. (2) Dewasa 20–49 tahun, memakai norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; data 277.921 orang dari 12 negara, termasuk Indonesia): di bawah P20 = di bawah norma, P20–P80 = rata-rata, di atas P80 = di atas rata-rata. Norma internasional Tomkinson dkk. (2025) dapat dipakai sebagai pembanding.'},
  sr:{refs:['xu2022','acsm2025'],acuan:true,text:'Chair sit-and-reach (usia ≥ 60 th) dibandingkan dengan persentil P25/P75 per usia dan jenis kelamin dari lansia komunitas Tiongkok (Xu dkk. 2022). Sit-and-reach kotak mengikuti prosedur tes kebugaran ACSM (2025) tanpa kategori otomatis.'},
  bia:{refs:['pnpk2025','rubino2025','awgs2025'],acuan:false,text:'IMT menurut PNPK Tata Laksana Obesitas Dewasa 2025 (Asia-Pasifik): &lt; 18,5 berat badan kurang; 18,5–22,9 normal; 23–24,9 berat badan lebih; 25–29,9 obesitas I; ≥ 30 obesitas II. IMT bukan ukuran langsung lemak tubuh (Rubino dkk. 2025). Massa otot rendah (BIA, ASM/TB²) AWGS 2025: 50–64 th &lt; 7,6 (L) / &lt; 5,7 (P); ≥ 65 th &lt; 7,0 / &lt; 5,7 kg/m². Lemak, lemak viseral, dan air tubuh mengikuti rentang alat OnPoint Axis.'},
  sko:{refs:['negrini2023'],acuan:false,text:'ATR ≥ 7° pada scoliometer adalah ambang umum curiga skoliosis dan rujukan radiografi (Negrini dkk. 2023); 5–6° dipantau. Scoliometer adalah alat skrining, terutama pada usia pertumbuhan.'},
@@ -1429,8 +1446,9 @@ function calc(){
   if(!s||!a)h+='<br><span class="mut">Isi jenis kelamin dan usia untuk kategori.</span>';
   var cut=gripCut(s,a);
   if(cut!=null){var best=Math.max(o.gR||0,o.gL||0);o.awgs=best<cut?'Rendah (< '+cut+' kg)':'Tidak rendah';
-   h+='<br><span class="mut">Ambang AWGS 2025 usia '+(a>=65?'≥ 65':'50–64')+' th: &lt; '+cut+' kg. Nilai terbaik: '+f1(best)+' kg.</span>';}
-  else if(s&&a)h+='<br><span class="mut">Usia &lt; 50 th: tidak ada ambang AWGS; bandingkan dengan norma persentil Tomkinson dkk. (2025).</span>';
+   h+='<br><span class="mut">Kelompok '+(a>=60?'lansia':'pra-lansia')+' – ambang AWGS 2025 usia '+(a>=65?'≥ 65':'50–64')+' th: &lt; '+cut+' kg. Nilai terbaik: '+f1(best)+' kg.</span>';}
+  else if(s&&a){var nr=gripNorm(s,a);if(nr)h+='<br><span class="mut">Kelompok dewasa (&lt; 50 th): norma persentil Asia usia '+nr[0]+'–'+(nr[0]+4)+' th (Grgic dkk. 2026): P20 '+f1(nr[1])+' · P50 '+f1(nr[2])+' · P80 '+f1(nr[3])+' kg.</span>';}
+  if(cut!=null){var nr2=gripNorm(s,a),bp=gripPct(Math.max(o.gR||0,o.gL||0),s,a);if(nr2&&bp)h+='<br><span class="mut">Posisi terhadap norma Asia usia '+nr2[0]+'–'+(nr2[0]+4)+' th: '+bp.k+' (P50 '+f1(nr2[2])+' kg).</span>';}
  }
  $('gripRes').innerHTML=h;
  // sit and reach
@@ -1648,7 +1666,7 @@ document.querySelector('main').addEventListener('change',function(){calc();saveD
 
 initBasis();
 /* ---------- akun ---------- */
-var APP_VERSION='6.3 (20 Des 2026)';
+var APP_VERSION='6.4 (20 Des 2026)';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='app.local'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var DEFAULT_CONFIG={apiKey:"AIzaSyDm_HcF1wc8oK7lahzJQCJCTlvrZJXJsJc",authDomain:"fisioterapi-ummetro.firebaseapp.com",projectId:"fisioterapi-ummetro",storageBucket:"fisioterapi-ummetro.firebasestorage.app",messagingSenderId:"411291393908",appId:"1:411291393908:web:0a2e99907fc6357a88d621"}; /* bisa diisi konfigurasi Firebase bawaan saat build */
 var ME=null;
