@@ -1357,7 +1357,7 @@ var REFS={
 };
 var BASIS={
  vital:{refs:['aha2025','bowen2024','ley2023'],acuan:false,text:'Kategori tekanan darah AHA/ACC 2025: normal &lt; 120/&lt; 80; meningkat 120–129/&lt; 80; hipertensi derajat 1 130–139 atau 80–89; derajat 2 ≥ 140 atau ≥ 90; hipertensi berat &gt; 180/&gt; 120 mmHg. Nadi normal 60–100 x/menit, pernapasan 12–20 x/menit, suhu 36,1–37,2 °C, demam ≥ 37,8 °C, hipotermia &lt; 35 °C (Bowen 2024). Rentang suhu oral biasa pada dewasa 35,95–37,33 °C dan cenderung lebih rendah pada usia lanjut (Ley dkk. 2023).'},
- grip:{refs:['awgs2025','grgic2026','tomkinson2025'],acuan:false,text:'Interpretasi dipisah menurut kelompok usia. (1) Pra-lansia dan lansia, memakai ambang kekuatan genggam rendah AWGS 2025: usia ≥ 65 tahun, laki-laki &lt; 28 kg dan perempuan &lt; 18 kg; usia 50–64 tahun, laki-laki &lt; 34 kg dan perempuan &lt; 20 kg. (2) Dewasa 20–49 tahun, memakai norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; data 277.921 orang dari 12 negara, termasuk Indonesia): di bawah P20 = di bawah norma, P20–P80 = rata-rata, di atas P80 = di atas rata-rata. Norma internasional Tomkinson dkk. (2025) dapat dipakai sebagai pembanding.'},
+ grip:{acuan:false},
  sr:{refs:['xu2022','acsm2025'],acuan:true,text:'Chair sit-and-reach (usia ≥ 60 th) dibandingkan dengan persentil P25/P75 per usia dan jenis kelamin dari lansia komunitas Tiongkok (Xu dkk. 2022). Sit-and-reach kotak mengikuti prosedur tes kebugaran ACSM (2025) tanpa kategori otomatis.'},
  bia:{refs:['pnpk2025','rubino2025','awgs2025'],acuan:false,text:'IMT menurut PNPK Tata Laksana Obesitas Dewasa 2025 (Asia-Pasifik): &lt; 18,5 berat badan kurang; 18,5–22,9 normal; 23–24,9 berat badan lebih; 25–29,9 obesitas I; ≥ 30 obesitas II. IMT bukan ukuran langsung lemak tubuh (Rubino dkk. 2025). Massa otot rendah (BIA, ASM/TB²) AWGS 2025: 50–64 th &lt; 7,6 (L) / &lt; 5,7 (P); ≥ 65 th &lt; 7,0 / &lt; 5,7 kg/m². Lemak, lemak viseral, dan air tubuh mengikuti rentang alat OnPoint Axis.'},
  sko:{refs:['negrini2023'],acuan:false,text:'ATR ≥ 7° pada scoliometer adalah ambang umum curiga skoliosis dan rujukan radiografi (Negrini dkk. 2023); 5–6° dipantau. Scoliometer adalah alat skrining, terutama pada usia pertumbuhan.'},
@@ -1372,6 +1372,20 @@ var BASIS={
  odi:{refs:['phedy2021','fairbank2000'],acuan:true,text:'ODI versi Indonesia telah divalidasi (Phedy dkk. 2021). Kategori skor (minimal, sedang, berat, sangat berat, terbatas di tempat tidur) mengikuti Fairbank &amp; Pynsent (2000).'}
 };
 function refShort(k){var r=REFS[k];var m=r.match(/^([^,.]+?)(?:,| ;|;|\.)/);var y=r.match(/(19|20)\d\d/);return (m?m[1].replace(/ [A-Z]{1,4}$/,''):k)+' '+(y?y[0]:'')}
+/* Dasar ilmiah hand grip menyesuaikan kelompok usia klien */
+var GRIP_ALL='Interpretasi dipisah menurut kelompok usia. (1) Pra-lansia (50–59 th) dan lansia (≥ 60 th): ambang kekuatan genggam rendah AWGS 2025, yaitu usia ≥ 65 tahun laki-laki &lt; 28 kg dan perempuan &lt; 18 kg, usia 50–64 tahun laki-laki &lt; 34 kg dan perempuan &lt; 20 kg. (2) Dewasa (20–49 th): norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; 277.921 orang dari 12 negara, termasuk Indonesia); di bawah P20 = di bawah norma, P20–P80 = rata-rata, di atas P80 = di atas rata-rata. Isi usia klien agar hanya dasar ilmiah kelompoknya yang ditampilkan.';
+function gripBasis(){var a=age(),sx=sex();
+ if(!a)return {refs:['awgs2025','grgic2026'],text:GRIP_ALL};
+ if(a<20)return {refs:['grgic2026','tomkinson2025'],text:'Klien berusia di bawah 20 tahun. Norma kekuatan genggam dewasa Asia (Grgic dkk., 2026) dan ambang AWGS 2025 baru berlaku mulai usia 20 tahun, sehingga aplikasi tidak memberi kategori. Hasil dicatat sebagai data dasar untuk dibandingkan pada pemeriksaan ulang.'};
+ var n=gripNorm('L',a),f=gripNorm('P',a),g=n[0]+'–'+(n[0]+4)+' th';
+ function nv(r){return 'P20 '+f1(r[1])+' kg, P50 '+f1(r[2])+' kg, P80 '+f1(r[3])+' kg'}
+ var both=sx==='L'?'laki-laki: '+nv(n):sx==='P'?'perempuan: '+nv(f):'laki-laki: '+nv(n)+'; perempuan: '+nv(f);
+ if(a<50)return {refs:['grgic2026','tomkinson2025'],text:'<b>Kelompok dewasa (20–49 tahun).</b> AWGS 2025 tidak menetapkan ambang untuk usia di bawah 50 tahun, sehingga kekuatan genggam dibandingkan dengan norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; 277.921 orang dari 12 negara, termasuk Indonesia). Norma usia '+g+', '+both+'. Di bawah P20 = di bawah norma; P20–P80 = rata-rata; di atas P80 = di atas rata-rata. Norma internasional Tomkinson dkk. (2025) dapat dipakai sebagai pembanding.'};
+ var lan=a>=60?'lansia (≥ 60 tahun)':'pra-lansia (50–59 tahun)',cutL=a>=65?28:34,cutP=a>=65?18:20,ct=sx==='L'?'laki-laki &lt; '+cutL+' kg':sx==='P'?'perempuan &lt; '+cutP+' kg':'laki-laki &lt; '+cutL+' kg dan perempuan &lt; '+cutP+' kg';
+ return {refs:['awgs2025','grgic2026'],text:'<b>Kelompok '+lan+'.</b> Kekuatan genggam rendah ditetapkan dengan ambang AWGS 2025 untuk usia '+(a>=65?'≥ 65':'50–64')+' tahun: '+ct+'. Kekuatan rendah menjadi dasar penilaian kemungkinan sarkopenia; bila disertai massa otot rendah (BIA), kriteria sarkopenia terpenuhi. Sebagai informasi tambahan, norma persentil Asia usia '+g+' (Grgic dkk., 2026) adalah '+both+'.'};
+}
+Object.defineProperty(BASIS.grip,'text',{get:function(){return gripBasis().text},enumerable:true});
+Object.defineProperty(BASIS.grip,'refs',{get:function(){return gripBasis().refs},enumerable:true});
 function basisBlock(id){var b=BASIS[id];if(!b)return '';
  return '<b>Dasar ilmiah</b>'+(b.acuan?' <span class="acuan">kategori bersifat acuan</span>':'')+'<br>'+b.text+'<ol>'+b.refs.map(function(k){return '<li>'+esc(REFS[k])+'</li>'}).join('')+'</ol>'}
 function initBasis(){document.querySelectorAll('.basis[data-basis]').forEach(function(el){el.innerHTML=basisBlock(el.getAttribute('data-basis'))})}
@@ -1451,6 +1465,7 @@ function calc(){
   if(cut!=null){var nr2=gripNorm(s,a),bp=gripPct(Math.max(o.gR||0,o.gL||0),s,a);if(nr2&&bp)h+='<br><span class="mut">Posisi terhadap norma Asia usia '+nr2[0]+'–'+(nr2[0]+4)+' th: '+bp.k+' (P50 '+f1(nr2[2])+' kg).</span>';}
  }
  $('gripRes').innerHTML=h;
+ var gbx=document.querySelector('.basis[data-basis=grip]');if(gbx)gbx.innerHTML=basisBlock('grip');
  // sit and reach
  var srm=srMethod();o.srMetode=srm;$('srOffBox').style.display=srm==='kotak'?'':'none';$('srOffNote').style.display=srm==='kotak'?'':'none';
  var off=srm==='kotak'?(num('srOffset')||0):0,raw=[num('sr1'),num('sr2'),num('sr3')].filter(function(x){return x!=null});
@@ -1666,7 +1681,7 @@ document.querySelector('main').addEventListener('change',function(){calc();saveD
 
 initBasis();
 /* ---------- akun ---------- */
-var APP_VERSION='6.4 (20 Des 2026)';
+var APP_VERSION='6.4.1 (20 Des 2026)';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='app.local'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var DEFAULT_CONFIG={apiKey:"AIzaSyDm_HcF1wc8oK7lahzJQCJCTlvrZJXJsJc",authDomain:"fisioterapi-ummetro.firebaseapp.com",projectId:"fisioterapi-ummetro",storageBucket:"fisioterapi-ummetro.firebasestorage.app",messagingSenderId:"411291393908",appId:"1:411291393908:web:0a2e99907fc6357a88d621"}; /* bisa diisi konfigurasi Firebase bawaan saat build */
 var ME=null;
