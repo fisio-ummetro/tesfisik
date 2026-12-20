@@ -67,6 +67,8 @@ th{background:#EEF2F6}
 .tmr button{border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px;cursor:pointer;background:#E3EAF5;color:var(--ink)}
 .tmr button.go{background:var(--pri,#0B2161);color:#fff}.tmr button.plus{background:#0B6E4F;color:#fff;font-size:22px;padding:12px 22px;min-width:84px}
 .tmr .tc{font:700 26px/1 system-ui;min-width:40px;text-align:center}
+.csrch{background:#F2F8FB;border:1px solid #D5E6F0;border-radius:10px;padding:8px 10px 10px;margin-bottom:10px}.csrch label{margin-top:0}
+#cliList .ci{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px;cursor:pointer;color:var(--ink)}#cliList .ci small{color:var(--mut)}
 .pg{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:700px){.pg{grid-template-columns:1fr 1fr}}
 .pgc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}.pgc b{font-size:14px}.pgc .d{font-size:12.5px;font-weight:600;float:right}
 .pgc svg{width:100%;height:auto;display:block;margin-top:4px}.up{color:#1E8E3E}.dn{color:#D93025}.eq{color:var(--mut)}
@@ -192,6 +194,14 @@ nav button{color:#b9c6e6}
 
 <!-- IDENTITAS -->
 <section id="identitas" class="on">
+ <div class="card">
+  <div class="csrch">
+   <h2 style="margin-top:0">Cari Klien Tersimpan</h2>
+   <input id="cliSearch" data-nosave="1" placeholder="Ketik nama atau no. responden…" autocomplete="off">
+   <div id="cliList"></div>
+   <p class="mut" style="margin:4px 0 0">Pilih klien untuk pemeriksaan ulang: identitasnya terisi otomatis dan grafik perkembangan muncul di tab Hasil. Kosongkan bila klien baru.</p>
+  </div>
+ </div>
  <div class="card" id="selCard">
   <h2>Tes yang Dilakukan Hari Ini</h2>
   <p class="mut">Centang tes yang akan dilakukan. Hanya tes terpilih yang muncul di menu, rekap, cetak, dan ringkasan.</p>
@@ -1214,13 +1224,30 @@ function drawProg(){var el=$('prog');if(!el)return;var S=pgSeries();
  '<p class="mut" style="margin:6px 0 0">Hijau = berubah ke arah yang lebih baik; merah = ke arah yang lebih buruk; biru = tanpa arah baik/buruk (IMT, TD). Pemeriksaan saat ini ikut dihitung walau belum disimpan.</p>'}
 function printProg(L){var S=pgSeries(),M=pgMetrics(S);if(!M.length)return '';
  return '<h2>'+L()+'Perkembangan ('+S.recs.length+' pemeriksaan)</h2><table><tr><th>Parameter</th>'+S.recs.map(function(r){return '<th>'+dshort(r.d.tglperiksa)+'</th>'}).join('')+'<th>Perubahan</th></tr>'+
- M.map(function(x){var m=x.m;return '<tr><td>'+m[1]+' ('+m[2]+')</td>'+S.recs.map(function(r){var v=pgVal(m,r);return '<td>'+(v==null?'–':nf(v))+'</td>'}).join('')+'<td><b>'+(x.d>0?'+':'')+nf(x.d)+'</b> '+(x.cls==='up'?'membaik':x.cls==='dn'?'menurun':'')+'</td></tr>'}).join('')+'</table>'}
+ M.map(function(x){var m=x.m;return '<tr><td>'+m[1]+' ('+m[2]+')</td>'+S.recs.map(function(r){var v=pgVal(m,r);return '<td>'+(v==null?'–':nf(v))+'</td>'}).join('')+'<td><b>'+(x.d>0?'+':'')+nf(x.d)+'</b> '+(x.cls==='up'?'membaik':x.cls==='dn'?'menurun':'')+'</td></tr>'}).join('')+'</table>'+
+ '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px">'+M.map(function(x){var m=x.m;return '<div style="border:1px solid #bbb;border-radius:6px;padding:4px 6px;page-break-inside:avoid;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="font-size:8.5pt;font-weight:bold">'+m[1]+' <span style="font-weight:normal">('+m[2]+')</span> <span style="float:right;color:'+(x.cls==='up'?'#1E8E3E':x.cls==='dn'?'#D93025':'#555')+'">'+(x.d>0?'+':'')+nf(x.d)+'</span></div>'+lineSVG(x.pts,m[3])+'</div>'}).join('')+'</div>'+
+ '<p style="font-size:8.5pt;margin:3px 0 0">Hijau = membaik, merah = menurun, biru = tanpa arah baik/buruk.</p>'}
 function reExam(id){var r=REC.find(function(x){return x.id===id});if(!r)return;
  if(!confirm('Mulai pemeriksaan ulang untuk '+(r.d.nama||'klien ini')+'? Form saat ini akan diganti (data tersimpan tidak berubah).'))return;
  var d={};['no','nama','r_jk','tgllahir','usia','tb','dominan','prov','kab','kec','kel','alamat','hp','pekerjaan','riwayat','riwKel','modePrak','mhsNim','mhsKel','mhsKelas','mhsMk','mhsDosen'].forEach(function(k){if(r.d[k]!==undefined)d[k]=r.d[k]});
  TESTS.forEach(function(t){d[t.cb]=!!r.d[t.cb]});d.tglperiksa=today();d.jam=nowTime();d.pemeriksa=ME&&ME.nama?ME.nama:'';
  editingId=null;FOREIGN=null;fill(d);if($('tgllahir').value)$('tgllahir').dispatchEvent(new Event('change'));saveDraft();go('identitas');toast('Identitas terisi. Lakukan tes, lalu lihat grafik perkembangan di tab Hasil.')}
 /* ================= /v6.2 ================= */
+/* ================= v6.3: cari klien + grafik di PDF ================= */
+function cliPool(){var m={};REC.concat(isAdmin()&&ALL.loaded?ALL:[]).forEach(function(r){var k=ckey(r.d);if(!k)return;var t=(r.d.tglperiksa||'')+(r.d.jam||'');if(!m[k]||t>m[k].t)m[k]={t:t,r:r,n:0};m[k].n=(m[k].n||0)});
+ REC.concat(isAdmin()&&ALL.loaded?ALL:[]).forEach(function(r){var k=ckey(r.d);if(m[k])m[k].n++});return Object.keys(m).map(function(k){return m[k]})}
+function cliSearch(){var q=($('cliSearch').value||'').toLowerCase().trim();if(q.length<2){$('cliList').innerHTML='';return}
+ var go2=function(){var L=cliPool().filter(function(x){return ((x.r.d.nama||'')+' '+(x.r.d.no||'')).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return a.t<b.t?1:-1}).slice(0,8);
+  $('cliList').innerHTML=L.length?L.map(function(x){var d=x.r.d;return '<button type="button" class="ci" onclick="pickCli(\''+x.r.id+'\')"><b>'+esc(d.nama||'(tanpa nama)')+'</b>'+(d.no?' · '+esc(d.no):'')+'<br><small>'+(d.r_jk||'-')+' · '+(d.usia||'-')+' th · terakhir '+(d.tglperiksa||'-')+' · '+x.n+' pemeriksaan'+(x.r.by&&ME&&x.r.by!==ME.username?' · akun '+esc(x.r.by):'')+'</small></button>'}).join(''):'<p class="mut" style="margin:6px 0 0">Tidak ditemukan. Bila klien baru, isi identitas di bawah.</p>'};
+ if(!REC.loaded){$('cliList').innerHTML='<p class="mut" style="margin:6px 0 0">Memuat data tersimpan…</p>';Cloud.list().then(function(l){REC=l;REC.loaded=true;go2()}).catch(function(){go2()})}else go2()}
+$('cliSearch').addEventListener('input',cliSearch);
+function pickCli(id){var r=REC.concat(ALL||[]).find(function(x){return x.id===id});if(!r)return;
+ var d={};['no','nama','r_jk','tgllahir','usia','tb','dominan','prov','kab','kec','kel','alamat','hp','pekerjaan','riwayat','riwKel','modePrak','mhsNim','mhsKel','mhsKelas','mhsMk','mhsDosen'].forEach(function(k){if(r.d[k]!==undefined)d[k]=r.d[k]});
+ var keepTests=selTests();TESTS.forEach(function(t){d[t.cb]=keepTests.indexOf(t.id)>=0||!!r.d[t.cb]});d.tglperiksa=today();d.jam=nowTime();d.pemeriksa=$('pemeriksa').value||(ME&&ME.nama?ME.nama:'');
+ editingId=null;FOREIGN=null;fill(d);if($('tgllahir').value)$('tgllahir').dispatchEvent(new Event('change'));$('cliSearch').value='';$('cliList').innerHTML='';saveDraft();calc();
+ toast('Identitas '+(r.d.nama||'klien')+' terisi untuk pemeriksaan ulang.')}
+/* ================= /v6.3 ================= */
+
 
 
 
@@ -1464,7 +1491,7 @@ function calc(){
 }
 
 /* ---------- state ---------- */
-function fields(){return Array.prototype.slice.call(document.querySelectorAll('main input, main textarea, main select')).filter(function(e){return (e.id||e.name)&&e.id!=='recSearch'&&e.id!=='kasusSel'&&e.name!=='recView'})}
+function fields(){return Array.prototype.slice.call(document.querySelectorAll('main input, main textarea, main select')).filter(function(e){return (e.id||e.name)&&e.id!=='recSearch'&&e.id!=='kasusSel'&&e.id!=='cliSearch'&&e.name!=='recView'})}
 function collect(){var d={};fields().forEach(function(e){if(e.type==='radio'){if(e.checked)d['r_'+e.name]=e.value}else if(e.type==='checkbox')d[e.id]=e.checked;else d[e.id]=e.value});return d}
 function fill(d){fields().forEach(function(e){if(e.type==='radio')e.checked=d['r_'+e.name]===e.value||(!d['r_'+e.name]&&((e.name==='gripMode'&&e.value==='max')||(e.name==='skoPos'&&e.value==='Berdiri')||(e.name==='tugMode'&&e.value==='mean')));else if(e.type==='checkbox')e.checked=!!d[e.id];else e.value=d[e.id]!=null?d[e.id]:(e.id==='srOffset'?'0':'')});
  setAddr(d.kab,d.kec,d.kel);$('prov').value='Lampung';
@@ -1619,7 +1646,7 @@ document.querySelector('main').addEventListener('change',function(){calc();saveD
 
 initBasis();
 /* ---------- akun ---------- */
-var APP_VERSION='6.2 (20 Des 2026)';
+var APP_VERSION='6.3 (20 Des 2026)';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='app.local'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var DEFAULT_CONFIG={apiKey:"AIzaSyDm_HcF1wc8oK7lahzJQCJCTlvrZJXJsJc",authDomain:"fisioterapi-ummetro.firebaseapp.com",projectId:"fisioterapi-ummetro",storageBucket:"fisioterapi-ummetro.firebasestorage.app",messagingSenderId:"411291393908",appId:"1:411291393908:web:0a2e99907fc6357a88d621"}; /* bisa diisi konfigurasi Firebase bawaan saat build */
 var ME=null;
