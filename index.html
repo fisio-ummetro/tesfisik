@@ -60,6 +60,7 @@ th{background:#EEF2F6}
 #print{display:none}
 .basis{overflow-wrap:anywhere;word-break:break-word;margin-top:10px;padding:10px 12px;border-left:3px solid var(--pri2);background:#F2F8FB;border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;color:var(--ink)}
 .basis b{color:var(--pri)}.basis ol{margin:4px 0 0;padding-left:18px}.basis li{margin:2px 0}
+.fitt{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.5}.fitt.pri{border-color:#E0A84A;background:#FFFBF2}.fitt div{margin-top:2px}
 .acuan{display:inline-block;margin-top:4px;font-size:11.5px;color:#8a5a00;background:#FFF4E0;border-radius:6px;padding:1px 7px}
 .vflag{margin-top:8px;padding:10px;border-radius:10px;font-size:14px}
 header{display:flex;align-items:center;gap:8px}header .t{flex:1;min-width:0}
@@ -159,8 +160,11 @@ nav button{color:#b9c6e6}
   <button data-t="bia">Komposisi Tubuh</button>
   <button data-t="sko">Scoliometer</button>
   <button data-t="mwt">6MWT</button>
+  <button data-t="sft">Senior Fitness</button>
+  <button data-t="sppb">SPPB</button>
   <button data-t="bbs">Berg Balance</button>
   <button data-t="tug">TUG</button>
+  <button data-t="fesi">FES-I</button>
   <button data-t="mmt">MMT</button>
   <button data-t="odi">Oswestry</button>
   <button data-t="hasil">Hasil</button>
@@ -208,6 +212,26 @@ nav button{color:#b9c6e6}
    <div><label>Jam</label><input id="jam" type="time"></div>
   </div>
   <label>Pemeriksa</label><input id="pemeriksa">
+ </div>
+ <div class="card">
+  <h2>Mode Praktikum (Mahasiswa)</h2>
+  <label class="chk"><input type="checkbox" id="modePrak">Pemeriksaan ini bagian dari praktikum / tugas mata kuliah</label>
+  <div id="prakBox" style="display:none">
+   <div class="row">
+    <div><label>NIM</label><input id="mhsNim" inputmode="numeric"></div>
+    <div><label>Kelompok</label><input id="mhsKel" placeholder="mis. A1"></div>
+   </div>
+   <div class="row">
+    <div><label>Kelas / angkatan</label><input id="mhsKelas" placeholder="mis. Smt 3 – 2026"></div>
+    <div><label>Mata kuliah</label><input id="mhsMk" placeholder="Kebugaran Lansia"></div>
+   </div>
+   <label>Dosen pembimbing</label><input id="mhsDosen">
+   <p class="mut">Nama mahasiswa diisi di kolom Pemeriksa. Kolom clinical reasoning muncul di tab Hasil.</p>
+  </div>
+  <h3>Kasus latihan (data fiktif)</h3>
+  <p class="mut">Untuk latihan interpretasi di kelas. Memuat kasus akan mengganti isi form saat ini.</p>
+  <select id="kasusSel" data-nosave="1"><option value="">– pilih kasus –</option></select>
+  <div class="btns"><button class="btn sec" onclick="loadKasus()">Muat kasus</button></div>
  </div>
  <div class="card">
   <h2>Skrining Keamanan</h2>
@@ -488,6 +512,72 @@ nav button{color:#b9c6e6}
  </div>
 </section>
 
+<!-- SENIOR FITNESS TEST -->
+<section id="sft">
+ <div class="card">
+  <h2>Senior Fitness Test (Rikli &amp; Jones)</h2>
+  <p class="mut">Baterai kebugaran fungsional lansia (≥ 60 th). Hasil dibandingkan dengan rentang normal (persentil 25–75) per usia dan jenis kelamin. Isi item yang dilakukan saja.</p>
+  <details><summary>Prosedur singkat</summary><ol>
+   <li><b>30-s chair stand</b> (kekuatan tungkai): kursi tanpa sandaran tangan tinggi ± 43 cm menempel dinding, lengan menyilang di dada; hitung berdiri penuh dalam 30 detik.</li>
+   <li><b>30-s arm curl</b> (kekuatan lengan): duduk, beban 2,27 kg (P) / 3,63 kg (L) di tangan dominan; hitung fleksi siku penuh dalam 30 detik.</li>
+   <li><b>2-minute step</b> (daya tahan aerobik): angkat lutut setinggi titik tengah patela–SIAS; hitung langkah lutut kanan dalam 2 menit.</li>
+   <li><b>Chair sit-and-reach</b> (fleksibilitas tungkai): duduk di tepi kursi, satu tungkai lurus tumit di lantai; jangkau ujung jari kaki. Ujung jari melewati ujung sepatu = positif. Terbaik dari 2 kali.</li>
+   <li><b>Back scratch</b> (fleksibilitas bahu): satu tangan dari atas bahu, satu dari bawah punggung; ukur jarak antar-ujung jari tengah (tumpang tindih = positif). Terbaik dari 2 kali.</li>
+   <li><b>8-ft up-and-go</b> (kelincahan/keseimbangan dinamis): dari duduk, berjalan secepat aman mengitari kerucut 2,44 m, kembali duduk. Tercepat dari 2 kali.</li>
+  </ol></details>
+  <div class="row">
+   <div><label>30-s chair stand (kali)</label><input id="sftCs" type="number" inputmode="numeric"></div>
+   <div><label>30-s arm curl (kali)</label><input id="sftAc" type="number" inputmode="numeric"></div>
+  </div>
+  <div class="row">
+   <div><label>2-minute step (langkah)</label><input id="sftSt" type="number" inputmode="numeric"></div>
+   <div><label>8-ft up-and-go (detik)</label><input id="sftUg" type="number" inputmode="decimal" step="0.01"></div>
+  </div>
+  <div class="row">
+   <div><label>Chair sit-and-reach (cm, ±)</label><input id="sftCsr" type="number" inputmode="decimal" step="0.5" placeholder="kosong = ambil dari tab S&amp;R"></div>
+   <div><label>Back scratch (cm, ±)</label><input id="sftBs" type="number" inputmode="decimal" step="0.5"></div>
+  </div>
+  <div class="res" id="sftRes">Isi hasil item yang dilakukan.</div>
+  <label>Catatan</label><textarea id="sftCat"></textarea>
+  <div class="basis" data-basis="sft"></div>
+ </div>
+</section>
+
+<!-- SPPB -->
+<section id="sppb">
+ <div class="card">
+  <h2>SPPB, Kecepatan Jalan, dan 5× Chair Stand</h2>
+  <p class="mut">Short Physical Performance Battery (0–12): keseimbangan berdiri, kecepatan jalan, dan 5 kali duduk–berdiri. Kecepatan jalan dan waktu 5× chair stand sekaligus dipakai sebagai indikator performa fisik AWGS 2025.</p>
+  <details><summary>Prosedur singkat</summary><ol>
+   <li><b>Keseimbangan</b>: berdiri kaki rapat → semi-tandem → tandem, masing-masing sampai 10 detik. Lanjut ke posisi berikutnya hanya bila posisi sebelumnya bertahan 10 detik.</li>
+   <li><b>Kecepatan jalan</b>: berjalan dengan kecepatan biasa sejauh 4 m (atau 6 m untuk AWGS), mulai dari posisi berdiri; 2 kali, pakai yang tercepat.</li>
+   <li><b>5× chair stand</b>: tanya dulu apakah aman; coba 1 kali berdiri tanpa tangan. Bila bisa, berdiri–duduk 5 kali secepatnya, lengan menyilang di dada; waktu sampai berdiri ke-5.</li>
+  </ol></details>
+  <h3>Keseimbangan (detik bertahan, maks. 10)</h3>
+  <div class="row3"><span></span><span class="h">Detik</span><span></span>
+   <span>Kaki rapat</span><input id="spSide" type="number" inputmode="decimal" step="0.01" max="10"><span></span>
+   <span>Semi-tandem</span><input id="spSemi" type="number" inputmode="decimal" step="0.01" max="10"><span></span>
+   <span>Tandem</span><input id="spTand" type="number" inputmode="decimal" step="0.01" max="10"><span></span>
+  </div>
+  <h3>Kecepatan jalan</h3>
+  <div class="row">
+   <div><label>Jarak lintasan</label><select id="spGLen"><option value="4">4 m (SPPB)</option><option value="6">6 m (AWGS)</option></select></div>
+   <div><label>Alat bantu</label><select id="spGAlat"><option value="">Tidak ada</option><option>Tongkat</option><option>Walker</option></select></div>
+  </div>
+  <div class="row">
+   <div><label>Waktu 1 (detik)</label><input id="spG1" type="number" inputmode="decimal" step="0.01"></div>
+   <div><label>Waktu 2 (detik)</label><input id="spG2" type="number" inputmode="decimal" step="0.01"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="spGNo">Tidak mampu berjalan</label>
+  <h3>5× chair stand</h3>
+  <label>Waktu 5 kali duduk–berdiri (detik)</label><input id="spCs" type="number" inputmode="decimal" step="0.01">
+  <label class="chk"><input type="checkbox" id="spCsNo">Tidak mampu berdiri tanpa tangan / tidak selesai dalam 60 detik</label>
+  <div class="res" id="sppbRes">Isi komponen SPPB.</div>
+  <label>Catatan</label><textarea id="sppbCat"></textarea>
+  <div class="basis" data-basis="sppb"></div>
+ </div>
+</section>
+
 <!-- BBS -->
 <section id="bbs">
  <div class="card">
@@ -535,6 +625,19 @@ nav button{color:#b9c6e6}
  </div>
 </section>
 
+<!-- SHORT FES-I -->
+<section id="fesi">
+ <div class="card">
+  <h2>Short FES-I – Kekhawatiran Jatuh</h2>
+  <p class="mut">7 pertanyaan. Tanyakan: "Seberapa khawatir Anda akan jatuh saat melakukan kegiatan ini?" Bila klien tidak pernah melakukannya, minta ia membayangkan seberapa khawatir bila melakukannya. Skor 1 (tidak khawatir) – 4 (sangat khawatir); total 7–28.</p>
+  <div id="fesItems"></div>
+  <div class="res" id="fesRes">Isi ketujuh pertanyaan.</div>
+  <label>Catatan</label><textarea id="fesCat"></textarea>
+  <p class="mut">Pernyataan di aplikasi adalah terjemahan ringkas untuk keperluan pembelajaran. Untuk penelitian, gunakan versi resmi dan daftarkan pemakaian ke tim FES-I (University of Manchester).</p>
+  <div class="basis" data-basis="fesi"></div>
+ </div>
+</section>
+
 <!-- MMT -->
 <section id="mmt">
  <div class="card">
@@ -576,6 +679,21 @@ nav button{color:#b9c6e6}
  <div class="card">
   <h2>Rekapitulasi</h2>
   <div id="rekap"></div>
+ </div>
+ <div class="card">
+  <h2>Rekomendasi Latihan (FITT)</h2>
+  <p class="mut">Disusun otomatis dari hasil tes sebagai acuan awal. Sesuaikan dengan kondisi klinis, preferensi, dan respons klien.</p>
+  <div id="fitt"></div>
+  <label>Penyesuaian / catatan program latihan</label><textarea id="fittCat"></textarea>
+ </div>
+ <div class="card" id="crCard" style="display:none">
+  <h2>Clinical Reasoning (Mahasiswa)</h2>
+  <label>Daftar masalah fisioterapi (berdasarkan hasil tes)</label><textarea id="crMasalah"></textarea>
+  <label>Tujuan jangka pendek &amp; panjang</label><textarea id="crTujuan"></textarea>
+  <label>Rencana intervensi &amp; edukasi</label><textarea id="crRencana"></textarea>
+  <label>Refleksi (kesulitan saat tes, hal yang dipelajari)</label><textarea id="crRefleksi"></textarea>
+ </div>
+ <div class="card">
   <label>Kesimpulan / rencana tindak lanjut</label><textarea id="kesimpulan" style="min-height:120px"></textarea>
   <div class="btns">
    <button class="btn" onclick="saveRecord()">Simpan Data</button>
@@ -596,6 +714,7 @@ nav button{color:#b9c6e6}
   <input id="recSearch" placeholder="Cari nama, no. responden, kecamatan, atau akun…" oninput="drawRecs()" style="margin-bottom:6px">
   <p class="mut" id="recOwner"></p>
   <div id="legacyBox"></div>
+  <div id="kelBox"></div>
   <div id="recList"></div>
   <div class="btns"><button class="btn sec" onclick="renderRecs(true)">Muat ulang dari server</button></div>
   <div class="btns">
@@ -617,7 +736,7 @@ nav button{color:#b9c6e6}
 
 <script>
 var $=function(id){return document.getElementById(id)};
-var TESTS=[{id:'vital',cb:'tVit',label:'Tanda Vital (skrining awal)',short:'TTV'},{id:'grip',cb:'tGrip',label:'Hand Grip Strength Test',short:'Grip'},{id:'sr',cb:'tSR',label:'Sit and Reach Test',short:'S&R'},{id:'bia',cb:'tBIA',label:'Komposisi Tubuh (OnPoint Axis)',short:'BIA'},{id:'sko',cb:'tSko',label:'Scoliometer',short:'Skoliosis'},{id:'mwt',cb:'tMwt',label:'6 Minute Walk Test',short:'6MWT'},{id:'bbs',cb:'tBbs',label:'Berg Balance Scale',short:'BBS'},{id:'tug',cb:'tTug',label:'Timed Up and Go (TUG)',short:'TUG'},{id:'mmt',cb:'tMmt',label:'Manual Muscle Testing (MMT)',short:'MMT'},{id:'odi',cb:'tOdi',label:'Oswestry Disability Index (ODI)',short:'ODI'}];
+var TESTS=[{id:'vital',cb:'tVit',label:'Tanda Vital (skrining awal)',short:'TTV'},{id:'grip',cb:'tGrip',label:'Hand Grip Strength Test',short:'Grip'},{id:'sr',cb:'tSR',label:'Sit and Reach Test',short:'S&R'},{id:'bia',cb:'tBIA',label:'Komposisi Tubuh (OnPoint Axis)',short:'BIA'},{id:'sko',cb:'tSko',label:'Scoliometer',short:'Skoliosis'},{id:'mwt',cb:'tMwt',label:'6 Minute Walk Test',short:'6MWT'},{id:'sft',cb:'tSft',label:'Senior Fitness Test (Rikli & Jones)',short:'SFT'},{id:'sppb',cb:'tSppb',label:'SPPB + kecepatan jalan + 5× chair stand',short:'SPPB'},{id:'bbs',cb:'tBbs',label:'Berg Balance Scale',short:'BBS'},{id:'tug',cb:'tTug',label:'Timed Up and Go (TUG)',short:'TUG'},{id:'fesi',cb:'tFes',label:'Short FES-I (kekhawatiran jatuh)',short:'FES-I'},{id:'mmt',cb:'tMmt',label:'Manual Muscle Testing (MMT)',short:'MMT'},{id:'odi',cb:'tOdi',label:'Oswestry Disability Index (ODI)',short:'ODI'}];
 var TABS=['identitas','vital','grip','sr','bia','sko','hasil','data'];
 (function(){document.getElementById('selList').innerHTML=TESTS.map(function(t){return '<label class="chk"><input type="checkbox" id="'+t.cb+'" onchange="setTests(selTests())">'+t.label+'</label>'}).join('')})();
 /* ================= TES TAMBAHAN: 6MWT, BBS, TUG, MMT, ODI ================= */
@@ -794,6 +913,160 @@ var CSV2=(function(){var c=[],g={};function add(grp,k,l){c.push([k,l]);g[k]=grp}
  [['$odi','ODI (%)'],['$odic','Kat. ODI'],['odiCat','Catatan ODI']].forEach(function(x){add('odi',x[0],x[1])});
  return {cols:c,grp:g}})();
 /* ================= /TES TAMBAHAN ================= */
+/* ================= TES LANSIA (v6): SFT, SPPB, Short FES-I, FITT, praktikum ================= */
+/* Rentang normal Senior Fitness Test (persentil 25–75), kelompok usia 60–64, 65–69, … 90–94 (Rikli & Jones 2013). csr & bs dalam inci. */
+var SFT_N={
+ cs:{P:[[12,17],[11,16],[10,15],[10,15],[9,14],[8,13],[4,11]],L:[[14,19],[12,18],[12,17],[11,17],[10,15],[8,14],[7,12]]},
+ ac:{P:[[13,19],[12,18],[12,17],[11,17],[10,16],[10,15],[8,13]],L:[[16,22],[15,21],[14,21],[13,19],[13,19],[11,17],[10,14]]},
+ st:{P:[[75,107],[73,107],[68,101],[68,100],[60,91],[55,85],[44,72]],L:[[87,115],[86,116],[80,110],[73,109],[71,103],[59,91],[52,86]]},
+ csr:{P:[[0.5,5],[0.5,4.5],[0,4],[-0.5,3.5],[-1,3],[-1,2.5],[-4.5,1]],L:[[-2.5,4],[-3,3],[-3,3],[-4,2],[-5.5,1.5],[-5.5,0.5],[-6.5,-0.5]]},
+ bs:{P:[[-3,1.5],[-3.5,1.5],[-4,1],[-5,0.5],[-5.5,0],[-7,-1],[-8,-1]],L:[[-6.5,0],[-7.5,-1],[-8,-1],[-9,-2],[-9.5,-2],[-10,-3],[-10.5,-4]]},
+ ug:{P:[[4.4,6.0],[4.8,6.4],[4.9,7.1],[5.2,7.4],[5.7,8.7],[6.2,9.6],[7.3,11.5]],L:[[3.8,5.6],[4.3,5.7],[4.2,6.0],[4.6,7.2],[5.2,7.6],[5.5,8.9],[6.2,10.0]]}
+};
+var SFT_ITEMS=[['cs','30-s chair stand','kali','Kekuatan tungkai'],['ac','30-s arm curl','kali','Kekuatan lengan'],['st','2-minute step','langkah','Daya tahan aerobik'],['csr','Chair sit-and-reach','cm','Fleksibilitas tungkai'],['bs','Back scratch','cm','Fleksibilitas bahu'],['ug','8-ft up-and-go','detik','Kelincahan & keseimbangan dinamis']];
+function sftRange(key,sx,a){if(!sx||a==null||a<60)return null;var i=Math.min(6,Math.floor((a-60)/5));var r=SFT_N[key][sx][i].slice();if(key==='csr'||key==='bs'){r=[Math.round(r[0]*25.4)/10,Math.round(r[1]*25.4)/10]}return r}
+function sftCat(key,v,sx,a){if(v==null)return null;var r=sftRange(key,sx,a);if(!r)return {k:'Tanpa norma (< 60 th / data kurang)',c:''};
+ if(key==='ug'){if(v>r[1])return {k:'Di bawah rentang normal',c:'t-bad',r:r,low:true};if(v<r[0])return {k:'Di atas rentang normal',c:'t-ok',r:r};return {k:'Dalam rentang normal',c:'t-ok',r:r}}
+ if(v<r[0])return {k:'Di bawah rentang normal',c:'t-bad',r:r,low:true};if(v>r[1])return {k:'Di atas rentang normal',c:'t-ok',r:r};return {k:'Dalam rentang normal',c:'t-ok',r:r}}
+var FES_ITEMS=['Berpakaian atau melepas pakaian','Mandi (guyur atau shower)','Duduk atau bangun dari kursi','Naik atau turun tangga','Meraih sesuatu di atas kepala atau di lantai','Berjalan naik atau turun di jalan yang menanjak/menurun','Pergi ke acara sosial (pengajian, arisan, kumpul keluarga)'];
+var FES_OPT=['Tidak khawatir sama sekali','Sedikit khawatir','Cukup khawatir','Sangat khawatir'];
+(function(){var h='';FES_ITEMS.forEach(function(t,i){h+='<label>'+(i+1)+'. '+t+'</label><select id="fes'+(i+1)+'"><option value="">– pilih –</option>'+FES_OPT.map(function(x,j){return '<option value="'+(j+1)+'">'+(j+1)+' – '+x+'</option>'}).join('')+'</select>'});$('fesItems').innerHTML=h})();
+function fesCat(t){if(t==null)return null;if(t<=8)return {k:'Kekhawatiran rendah',c:'t-ok'};if(t<=13)return {k:'Kekhawatiran sedang',c:'t-warn'};return {k:'Kekhawatiran tinggi',c:'t-bad'}}
+function sppbGaitPts(t4){if(t4==null)return null;if(t4<4.82)return 4;if(t4<=6.20)return 3;if(t4<=8.70)return 2;return 1}
+function sppbCsPts(t){if(t==null)return null;if(t<=11.19)return 4;if(t<=13.69)return 3;if(t<=16.69)return 2;if(t<=60)return 1;return 0}
+function sppbCat(t){if(t==null)return null;if(t<=9)return {k:'Performa fisik rendah (≤ 9)',c:'t-bad'};return {k:'Performa fisik baik (10–12)',c:'t-ok'}}
+function calc3(o){
+ var s=sex(),a=age();
+ /* SFT */
+ o.sft={};var sh=[],lows=[];
+ var csrAuto=false,csrv=num('sftCsr');if(csrv==null&&has('sr')&&o.srMetode==='kursi'&&o.srBest!=null){csrv=o.srBest;csrAuto=true}
+ SFT_ITEMS.forEach(function(it){var v=it[0]==='csr'?csrv:num('sft'+it[0][0].toUpperCase()+it[0].slice(1));
+  if(it[0]==='cs')v=num('sftCs');if(it[0]==='ac')v=num('sftAc');if(it[0]==='st')v=num('sftSt');if(it[0]==='ug')v=num('sftUg');if(it[0]==='bs')v=num('sftBs');
+  var c=sftCat(it[0],v,s,a);o.sft[it[0]]={v:v,c:c};
+  if(v!=null){sh.push(it[1]+': <b>'+(it[2]==='cm'&&v>0?'+':'')+f1(v)+' '+it[2]+'</b>'+(it[0]==='csr'&&csrAuto?' <span class="mut">(dari tab S&amp;R)</span>':'')+' '+tag(c)+(c&&c.r?' <span class="mut">normal '+f1(c.r[0])+' s.d. '+f1(c.r[1])+'</span>':''));if(c&&c.low)lows.push(it[3].toLowerCase())}});
+ o.sftLows=lows;o.sftN=sh.length;
+ $('sftRes').innerHTML=sh.length?sh.join('<br>')+(lows.length?'<br><span class="tag t-warn">Komponen perlu ditingkatkan: '+lows.join(', ')+'</span>':'')+((!s||a==null)?'<br><span class="mut">Isi jenis kelamin dan usia untuk kategori.</span>':'')+' <span class="acuan">kategori bersifat acuan</span>':'Isi hasil item yang dilakukan.';
+ /* SPPB */
+ var sd=num('spSide'),sm=num('spSemi'),td=num('spTand'),bal=null;
+ if(sd!=null||sm!=null||td!=null){bal=0;if(sd!=null&&sd>=10){bal+=1;if(sm!=null&&sm>=10){bal+=1;if(td!=null)bal+=td>=10?2:td>=3?1:0}}}
+ var len=+($('spGLen').value||4),gt=[num('spG1'),num('spG2')].filter(function(x){return x!=null&&x>0});
+ o.spGT=gt.length?Math.min.apply(null,gt):null;o.spGS=o.spGT?len/o.spGT:null;
+ var gPts=$('spGNo').checked?0:(o.spGS?sppbGaitPts(4/o.spGS):null);
+ o.spCsT=num('spCs');var cPts=$('spCsNo').checked?0:sppbCsPts(o.spCsT);
+ o.spBal=bal;o.spGPts=gPts;o.spCPts=cPts;
+ o.sppb=bal!=null&&gPts!=null&&cPts!=null?bal+gPts+cPts:null;o.sppbc=sppbCat(o.sppb);
+ o.gsLow=o.spGS!=null&&o.spGS<1.0||$('spGNo').checked;o.csLow=(o.spCsT!=null&&o.spCsT>=12)||$('spCsNo').checked;
+ o.ppLow=(o.sppb!=null&&o.sppb<=9)||o.gsLow||o.csLow;
+ var ph=[];
+ if(bal!=null)ph.push('Keseimbangan: <b>'+bal+' / 4</b>');
+ if(o.spGS!=null||$('spGNo').checked)ph.push('Kecepatan jalan: '+($('spGNo').checked?'<b>tidak mampu</b>':'<b>'+(Math.round(o.spGS*100)/100).toString().replace('.',',')+' m/s</b> ('+len+' m, '+f1(o.spGT)+' s)')+' · skor '+gPts+'/4 '+(o.gsLow?'<span class="tag t-bad">&lt; 1,0 m/s</span>':'<span class="tag t-ok">≥ 1,0 m/s</span>')+(o.spGS!=null&&o.spGS<0.8?' <span class="tag t-bad">&lt; 0,8 m/s: risiko jatuh</span>':''));
+ if(o.spCsT!=null||$('spCsNo').checked)ph.push('5× chair stand: '+($('spCsNo').checked?'<b>tidak mampu</b>':'<b>'+f1(o.spCsT)+' s</b>')+' · skor '+cPts+'/4 '+(o.csLow?'<span class="tag t-bad">≥ 12 s</span>':'<span class="tag t-ok">&lt; 12 s</span>'));
+ if(o.sppb!=null)ph.push('Total SPPB: <b>'+o.sppb+' / 12</b> '+tag(o.sppbc));
+ else if(ph.length)ph.push('<span class="mut">Lengkapi ketiga komponen untuk skor total SPPB.</span>');
+ if(ph.length&&o.ppLow)ph.push('<span class="mut">Performa fisik rendah adalah indikator luaran (outcome) pada AWGS 2025, bukan syarat diagnosis sarkopenia.</span>');
+ $('sppbRes').innerHTML=ph.length?ph.join('<br>'):'Isi komponen SPPB.';
+ /* FES-I */
+ var ft=0,fn=0;for(var i=1;i<=7;i++){var x=$('fes'+i).value;if(x!==''){ft+=+x;fn++}}
+ o.fesN=fn;o.fes=fn>=6?Math.ceil(ft/fn*7):null;o.fesc=fesCat(o.fes);
+ $('fesRes').innerHTML=fn?(o.fes!=null?'Skor Short FES-I: <b>'+o.fes+' / 28</b> '+tag(o.fesc)+(fn<7?' <span class="mut">(1 item kosong, skor disesuaikan)</span>':''):'<span class="mut">'+fn+'/7 item terisi (minimal 6).</span>'):'Isi ketujuh pertanyaan.';
+ /* status otot AWGS 2025 */
+ var gc=gripCut(s,a),gb=(o.gR!=null||o.gL!=null)?Math.max(o.gR||0,o.gL||0):null;
+ o.gripLow=has('grip')&&gc!=null&&gb!=null&&gb<gc;
+ o.otot=o.sarko?'Sarkopenia'+(o.ppLow?' dengan performa fisik rendah':''):(o.gripLow&&(o.smic==null||o.smic.c!=='t-ok')?'Kemungkinan sarkopenia (kekuatan rendah'+(o.smi==null?', massa otot belum diukur':'')+')':null);
+ /* praktikum */
+ $('prakBox').style.display=$('modePrak').checked?'':'none';$('crCard').style.display=$('modePrak').checked?'':'none';
+ /* FITT */
+ o.fitt=fittPlan(o);$('fitt').innerHTML=fittHTML(o.fitt);
+}
+function rows3(o,rows){
+ if(has('sft'))SFT_ITEMS.forEach(function(it){var x=o.sft[it[0]];if(x&&x.v!=null)rows.push(['SFT – '+it[1],(it[2]==='cm'&&x.v>0?'+':'')+f1(x.v)+' '+it[2],tag(x.c)])});
+ if(has('sppb')){rows.push(['SPPB',o.sppb==null?'–':o.sppb+' / 12',tag(o.sppbc)]);if(o.spGS!=null)rows.push(['Kecepatan jalan',(Math.round(o.spGS*100)/100).toString().replace('.',',')+' m/s',o.gsLow?'<span class="tag t-bad">&lt; 1,0 m/s</span>':'<span class="tag t-ok">≥ 1,0 m/s</span>']);if(o.spCsT!=null)rows.push(['5× chair stand',f1(o.spCsT)+' s',o.csLow?'<span class="tag t-bad">≥ 12 s</span>':'<span class="tag t-ok">&lt; 12 s</span>'])}
+ if(has('fesi'))rows.push(['Short FES-I',o.fes==null?'–':o.fes+' / 28',tag(o.fesc)]);
+ if(o.otot&&!o.sarko)rows.push(['Status otot (AWGS 2025)',o.otot,'<span class="tag t-warn">Perlu evaluasi</span>']);
+}
+function sum3(o,sm){
+ SFT_ITEMS.forEach(function(it){var x=o.sft[it[0]];sm['sft_'+it[0]]=x?x.v:null;sm['sftc_'+it[0]]=x&&x.c?x.c.k:''});
+ sm.sppb=o.sppb;sm.sppbc=o.sppbc&&o.sppbc.k;sm.spBal=o.spBal;sm.spGPts=o.spGPts;sm.spCPts=o.spCPts;sm.spGS=o.spGS;sm.spCsT=o.spCsT;sm.ppLow=o.ppLow?'Ya':'';
+ sm.fes=o.fes;sm.fesc=o.fesc&&o.fesc.k;sm.otot=o.otot||'';sm.fittPri=o.fitt.pri.join(', ');
+}
+function share3(o){var t='';
+ if(has('sft')){var a=SFT_ITEMS.filter(function(it){return o.sft[it[0]].v!=null}).map(function(it){var x=o.sft[it[0]];return it[1]+' '+f1(x.v)+' '+it[2]+(x.c?' ('+x.c.k+')':'')});if(a.length)t+='Senior Fitness Test: '+a.join('; ')+'\n'}
+ if(has('sppb'))t+='SPPB: '+(o.sppb==null?'-':o.sppb+'/12')+(o.sppbc?' – '+o.sppbc.k:'')+(o.spGS!=null?'; kecepatan jalan '+(Math.round(o.spGS*100)/100).toString().replace('.',',')+' m/s':'')+(o.spCsT!=null?'; 5× chair stand '+f1(o.spCsT)+' s':'')+'\n';
+ if(has('fesi'))t+='Short FES-I: '+(o.fes==null?'-':o.fes+'/28')+(o.fesc?' – '+o.fesc.k:'')+'\n';
+ if(o.otot)t+='Status otot (AWGS 2025): '+o.otot+'\n';
+ if(o.fitt&&o.fitt.rows.length)t+='\nRekomendasi latihan (FITT):\n'+o.fitt.rows.map(function(r){return '- '+r.k+': '+r.f+'; '+r.i+'; '+r.t+'; '+r.ty}).join('\n')+'\n';
+ return t}
+function print3(o,L,k){var h='';
+ if(has('sft')){h+='<h2>'+L()+'Senior Fitness Test (Rikli &amp; Jones)</h2><table><tr><th>Item</th><th>Komponen</th><th>Hasil</th><th>Rentang normal</th><th>Kategori</th></tr>'+SFT_ITEMS.map(function(it){var x=o.sft[it[0]];return '<tr><td>'+it[1]+'</td><td>'+it[3]+'</td><td>'+(x.v==null?'–':f1(x.v)+' '+it[2])+'</td><td>'+(x.c&&x.c.r?f1(x.c.r[0])+' s.d. '+f1(x.c.r[1]):'–')+'</td><td>'+k(x.c)+'</td></tr>'}).join('')+'</table><p>Catatan: '+v('sftCat')+'</p>'}
+ if(has('sppb')){h+='<h2>'+L()+'Short Physical Performance Battery</h2><table><tr><th>Komponen</th><th>Hasil</th><th>Skor</th></tr><tr><td>Keseimbangan (kaki rapat / semi-tandem / tandem)</td><td>'+v('spSide')+' / '+v('spSemi')+' / '+v('spTand')+' detik</td><td>'+(o.spBal==null?'–':o.spBal+'/4')+'</td></tr><tr><td>Kecepatan jalan ('+($('spGLen').value||4)+' m'+($('spGAlat').value?', '+$('spGAlat').value.toLowerCase():'')+')</td><td>'+($('spGNo').checked?'tidak mampu':o.spGS==null?'–':f1(o.spGT)+' s = '+(Math.round(o.spGS*100)/100).toString().replace('.',',')+' m/s')+'</td><td>'+(o.spGPts==null?'–':o.spGPts+'/4')+'</td></tr><tr><td>5× chair stand</td><td>'+($('spCsNo').checked?'tidak mampu':o.spCsT==null?'–':f1(o.spCsT)+' s')+'</td><td>'+(o.spCPts==null?'–':o.spCPts+'/4')+'</td></tr><tr><td colspan="2"><b>Total SPPB</b></td><td><b>'+(o.sppb==null?'–':o.sppb+'/12')+'</b></td></tr></table><p>Interpretasi: '+k(o.sppbc)+(o.gsLow?'; kecepatan jalan &lt; 1,0 m/s':'')+(o.csLow?'; 5× chair stand ≥ 12 s':'')+'. Catatan: '+v('sppbCat')+'</p>'}
+ if(has('fesi')){h+='<h2>'+L()+'Short FES-I (Kekhawatiran Jatuh)</h2><table><tr><th>No</th><th>Kegiatan</th><th>Skor</th></tr>'+FES_ITEMS.map(function(t,i){return '<tr><td>'+(i+1)+'</td><td>'+t+'</td><td>'+v('fes'+(i+1))+'</td></tr>'}).join('')+'<tr><td></td><td><b>Total</b></td><td><b>'+(o.fes==null?'–':o.fes+' / 28')+'</b></td></tr></table><p>Interpretasi: '+k(o.fesc)+'. Catatan: '+v('fesCat')+'</p>'}
+ if(o.otot)h+='<p><b>Status otot (AWGS 2025):</b> '+o.otot+'.</p>';
+ return h}
+function printFitt(o,L){var f=o.fitt;if(!f.rows.length&&!f.stop)return '';
+ return '<h2>'+L()+'Rekomendasi Latihan (FITT)</h2>'+(f.stop?'<p><b>'+f.stop+'</b></p>':'')+(f.rows.length?'<table><tr><th>Komponen</th><th>Frekuensi</th><th>Intensitas</th><th>Waktu/volume</th><th>Jenis (contoh)</th></tr>'+f.rows.map(function(r){return '<tr><td>'+(r.p?'<b>'+r.k+' (prioritas)</b>':r.k)+'</td><td>'+r.f+'</td><td>'+r.i+'</td><td>'+r.t+'</td><td>'+r.ty+'</td></tr>'}).join('')+'</table>':'')+(f.notes.length?'<p><b>Perhatian:</b> '+f.notes.join(' ')+'</p>':'')+'<p>Progresi: '+f.prog+' Penyesuaian: '+v('fittCat')+'</p><p style="font-size:9pt"><i>Rekomendasi otomatis sebagai acuan awal (ACSM 2025; ICFSR 2025; World Falls Guidelines 2022), bukan pengganti penilaian klinis.</i></p>'}
+function printPrak(L){if(!$('modePrak').checked)return '';function tr(a,b){return '<tr><td style="width:40%">'+a+'</td><td>'+b+'</td></tr>'}
+ return '<h2>'+L()+'Praktikum &amp; Clinical Reasoning</h2><table>'+tr('Mahasiswa (pemeriksa) / NIM',v('pemeriksa')+' / '+v('mhsNim'))+tr('Kelompok / kelas',v('mhsKel')+' / '+v('mhsKelas'))+tr('Mata kuliah',v('mhsMk'))+tr('Dosen pembimbing',v('mhsDosen'))+tr('Daftar masalah',v('crMasalah'))+tr('Tujuan',v('crTujuan'))+tr('Rencana intervensi &amp; edukasi',v('crRencana'))+tr('Refleksi',v('crRefleksi'))+'</table>'}
+/* ---------- FITT (ACSM 2025, ICFSR 2025, WFG 2022) ---------- */
+function fittPlan(o){
+ var r={rows:[],pri:[],notes:[],stop:'',prog:''};
+ var anyTest=selTests().filter(function(t){return t!=='vital'}).length;
+ if(has('vital')&&o.tvClear==='Tunda tes fisik'){r.stop='Tunda latihan dan tes berat: '+(o.tvStop||[]).join(', ')+'. Rujuk/konsultasikan sebelum memulai program.';return r}
+ if(!anyTest&&!has('vital'))return r;
+ var s=has('sft')?(o.sft||{}):{};function low(k){return s[k]&&s[k].c&&s[k].c.low}
+ var H=has,sp=H('sppb'),tg=H('tug')&&o.tug!=null;
+ var str=(H('grip')&&o.gripLow)||o.sarko||low('cs')||low('ac')||(sp&&o.csLow)||(H('mmt')&&o.mmtWeak&&o.mmtWeak.length>0);
+ var fall=(tg&&o.tug>15)||(H('bbs')&&o.bbsTot!=null&&o.bbsTot<=40&&o.bbsN===14)||(sp&&o.spBal!=null&&o.spBal<=2)||low('ug')||(sp&&o.spGS!=null&&o.spGS<0.8)||(H('fesi')&&o.fes!=null&&o.fes>=14);
+ var aer=(H('mwt')&&o.m6Pct!=null&&o.m6Pct<100)||low('st');
+ var flex=low('csr')||low('bs')||(H('sr')&&o.src&&/P25/.test(o.src.k));
+ var obese=H('bia')&&o.bmi!=null&&o.bmi>=25;
+ var frail=(sp&&o.sppb!=null&&o.sppb<=6)||(tg&&o.tug>20);
+ r.rows.push({k:'Daya tahan (aerobik)',p:aer,f:frail?'3–5 hari/minggu':'≥ 5 hari/minggu (sedang) atau ≥ 3 hari (berat)',i:aer||frail?'Ringan–sedang, RPE 3–5 dari 10; bisa berbicara':'Sedang, RPE 5–6 dari 10 (bisa berbicara, tidak bisa bernyanyi)',t:(aer||frail?'Mulai 10 menit/sesi, tingkatkan bertahap ke ':'')+'30–60 menit/hari; total 150–300 menit/minggu'+(obese?' (tambah volume untuk kendali berat badan)':''),ty:'Jalan kaki, sepeda statis, senam lansia, renang/aqua-aerobik'});
+ r.rows.push({k:'Kekuatan (resistance)',p:str,f:'2–3 hari/minggu, tidak berturut-turut',i:str?'Mulai 40–50% 1RM / RPE 5–6, progresif ke 60–80% 1RM / RPE 7–8':'Sedang–berat, 60–80% 1RM / RPE 6–8',t:'8–10 gerakan otot besar, 1–3 set × 8–12 repetisi (pemula 10–15)',ty:'Sit-to-stand, step-up, theraband, dumbel ringan, latihan beban tubuh'+(str?'; setelah 8–12 minggu tambahkan latihan power (fase konsentrik cepat)':'')});
+ r.rows.push({k:'Keseimbangan & fungsional',p:fall,f:fall?'≥ 3 hari/minggu (total ≥ 3 jam/minggu, ≥ 12 minggu)':'2–3 hari/minggu',i:'Tantangan progresif: dasar tumpuan menyempit, pegangan dikurangi, gerak kepala, tugas ganda',t:'20–30 menit/sesi',ty:'Tandem stand/walk, berdiri satu kaki, transfer berat badan, Tai Chi, Otago'});
+ r.rows.push({k:'Fleksibilitas',p:flex,f:'≥ 2 hari/minggu (idealnya setiap hari)',i:'Regang sampai terasa tegang ringan, tidak nyeri',t:'Tahan 30–60 detik, 2–4 kali per otot',ty:'Peregangan statis hamstring, betis, fleksor hip, dada, bahu'});
+ r.rows.forEach(function(x){if(x.p)r.pri.push(x.k)});
+ r.rows.sort(function(a,b){return (b.p?1:0)-(a.p?1:0)});
+ if(H('vital')&&o.tvClear==='Lanjut dengan kewaspadaan')r.notes.push('Tanda vital perlu kewaspadaan ('+(o.tvWarn||[]).join(', ')+'): pantau TD/nadi sebelum–sesudah latihan, mulai intensitas rendah.');
+ if(H('vital')&&o.tvBP&&/Hipertensi/.test(o.tvBP.k))r.notes.push('Hipertensi: hindari menahan napas (Valsalva) saat latihan beban; hentikan bila TD > 220/105.');
+ if(fall)r.notes.push('Risiko jatuh: latihan keseimbangan dengan pengawasan/pegangan aman, alas kaki tertutup, lantai tidak licin.');
+ if(H('fesi')&&o.fes!=null&&o.fes>=14)r.notes.push('Kekhawatiran jatuh tinggi: mulai dari latihan yang membuat klien merasa aman, beri edukasi dan target bertahap.');
+ if(o.sarko||(o.otot&&/Kemungkinan/.test(o.otot)))r.notes.push('Sarkopenia/kemungkinan sarkopenia: latihan kekuatan progresif adalah intervensi utama; rujuk gizi untuk asupan protein dan evaluasi lanjutan.');
+ if(H('bia')&&o.bmic&&/kurang/.test(o.bmic.k))r.notes.push('Berat badan kurang: konsultasikan asupan gizi sebelum menambah volume aerobik.');
+ if(H('odi')&&o.odic&&/berat|tempat tidur/i.test(o.odic.k))r.notes.push('Disabilitas akibat nyeri punggung tinggi: tangani nyeri lebih dulu, pilih latihan yang tidak memprovokasi gejala.');
+ if(H('sko')&&o.atrc&&/Curiga/.test(o.atrc.k))r.notes.push('ATR ≥ 7°: rujuk untuk konfirmasi radiografi.');
+ r.prog='Naikkan satu variabel per kali (durasi → frekuensi → intensitas) tiap 2–4 minggu bila latihan sebelumnya terasa ringan (RPE turun ≥ 2) dan tanpa keluhan; evaluasi ulang tes setelah 8–12 minggu.';
+ return r}
+function fittHTML(f){if(f.stop)return '<div class="vflag" style="background:#FBE9E7">⛔ '+f.stop+'</div>';if(!f.rows.length)return '<p class="mut">Pilih dan isi tes terlebih dahulu.</p>';
+ return (f.pri.length?'<p style="margin:0 0 6px">Prioritas: '+f.pri.map(function(p){return '<span class="tag t-warn">'+p+'</span>'}).join(' ')+'</p>':'<p class="mut" style="margin:0 0 6px">Tidak ada komponen yang menonjol rendah; program pemeliharaan multikomponen.</p>')+
+ f.rows.map(function(r){return '<div class="fitt'+(r.p?' pri':'')+'"><b>'+r.k+'</b>'+(r.p?' <span class="tag t-warn">prioritas</span>':'')+'<div><b>F</b> '+r.f+'</div><div><b>I</b> '+r.i+'</div><div><b>T</b> '+r.t+'</div><div><b>T</b>ype: '+r.ty+'</div></div>'}).join('')+
+ (f.notes.length?'<div class="res" style="background:#FFF4E0"><b>Perhatian:</b><br>'+f.notes.join('<br>')+'</div>':'')+'<p class="mut">Progresi: '+f.prog+'</p><div class="basis">'+basisBlock('fitt')+'</div>'}
+/* ---------- kasus latihan (fiktif) ---------- */
+var KASUS=[
+ {n:'Kasus 1 – Lansia aktif, kebugaran baik',d:{no:'KASUS-1',nama:'[KASUS] Ibu Sri',r_jk:'P',usia:'64',tb:'155',dominan:'Kanan',kab:'Kota Metro',kec:'Metro Pusat',riwayat:'Senam lansia 3x/minggu, tidak ada keluhan',tVit:true,tGrip:true,tSR:false,tBIA:true,tSft:true,tSppb:true,tFes:true,tvPos:'Duduk',tvS1:'124',tvD1:'78',tvS2:'120',tvD2:'76',tvHR:'72',tvIrama:'Teratur',tvRR:'16',tvSuhu:'36.4',tvRute:'Aksila',gr1:'23',gr2:'24',gr3:'23.5',gl1:'21',gl2:'22',gl3:'21.5',r_gripMode:'max',bb:'54',smi:'6.1',sftCs:'16',sftAc:'18',sftSt:'98',sftUg:'5.2',sftCsr:'6',sftBs:'1',spSide:'10',spSemi:'10',spTand:'10',spGLen:'4',spG1:'3.6',spG2:'3.4',spCs:'9.8',fes1:'1',fes2:'1',fes3:'1',fes4:'2',fes5:'1',fes6:'1',fes7:'1'}},
+ {n:'Kasus 2 – Pra-frailty dengan risiko jatuh',d:{no:'KASUS-2',nama:'[KASUS] Bapak Darmo',r_jk:'L',usia:'76',tb:'162',dominan:'Kanan',kab:'Lampung Timur',riwayat:'Pernah jatuh 1x dalam 6 bulan terakhir, hipertensi terkontrol obat',tVit:true,tGrip:true,tSft:true,tSppb:true,tTug:true,tBbs:false,tFes:true,tvPos:'Duduk',tvS1:'142',tvD1:'86',tvS2:'138',tvD2:'84',tvHR:'80',tvIrama:'Teratur',tvRR:'18',tvSuhu:'36.6',tvRute:'Aksila',gr1:'26',gr2:'27',gr3:'26.5',gl1:'24',gl2:'25',gl3:'24',r_gripMode:'max',sftCs:'9',sftAc:'12',sftSt:'70',sftUg:'8.1',sftCsr:'-12',sftBs:'-25',spSide:'10',spSemi:'10',spTand:'4.5',spGLen:'4',spG1:'5.4',spG2:'5.1',spCs:'15.2',tug1:'14.8',tug2:'15.6',tug3:'15.3',r_tugMode:'mean',tugo2:true,tugo4:true,fes1:'2',fes2:'3',fes3:'2',fes4:'3',fes5:'3',fes6:'3',fes7:'2'}},
+ {n:'Kasus 3 – Sarkopenia, berat badan kurang',d:{no:'KASUS-3',nama:'[KASUS] Ibu Aminah',r_jk:'P',usia:'81',tb:'148',dominan:'Kanan',kab:'Lampung Tengah',riwayat:'Nafsu makan menurun, lebih banyak di rumah',tVit:true,tGrip:true,tBIA:true,tSppb:true,tTug:true,tFes:true,tvPos:'Duduk',tvS1:'118',tvD1:'72',tvS2:'116',tvD2:'70',tvHR:'84',tvIrama:'Teratur',tvRR:'18',tvSuhu:'36.2',tvRute:'Aksila',gr1:'13',gr2:'14',gr3:'13.5',gl1:'12',gl2:'12.5',gl3:'12',r_gripMode:'max',bb:'39',smi:'5.0',spSide:'10',spSemi:'6',spTand:'',spGLen:'4',spG1:'7.9',spG2:'7.6',spCs:'19.5',tug1:'21.5',tug2:'20.8',tug3:'21.0',r_tugMode:'mean',tugo1:true,tugo3:true,tugo5:true,fes1:'2',fes2:'3',fes3:'3',fes4:'4',fes5:'4',fes6:'4',fes7:'3'}}
+];
+(function(){$('kasusSel').innerHTML='<option value="">– pilih kasus –</option>'+KASUS.map(function(k,i){return '<option value="'+i+'">'+k.n+'</option>'}).join('')})();
+function loadKasus(){var i=$('kasusSel').value;if(i===''){toast('Pilih kasus dulu');return}
+ if(!confirm('Muat '+KASUS[i].n+'? Isi form saat ini akan diganti (data tersimpan tidak terpengaruh).'))return;
+ var d=JSON.parse(JSON.stringify(KASUS[i].d));TESTS.forEach(function(t){if(d[t.cb]===undefined)d[t.cb]=false});
+ var keep={modePrak:$('modePrak').checked,mhsNim:$('mhsNim').value,mhsKel:$('mhsKel').value,mhsKelas:$('mhsKelas').value,mhsMk:$('mhsMk').value,mhsDosen:$('mhsDosen').value,pemeriksa:$('pemeriksa').value};
+ for(var k in keep)d[k]=keep[k];d.tglperiksa=today();d.jam=nowTime();
+ editingId=null;FOREIGN=null;fill(d);saveDraft();go('identitas');toast('Kasus dimuat. Lakukan interpretasi dan isi clinical reasoning di tab Hasil.')}
+/* ---------- rekap per kelompok (admin) ---------- */
+function drawKel(list){if(VIEW!=='all'){$('kelBox').innerHTML='';return}
+ var g={};list.forEach(function(r){if(!r.d.modePrak)return;var k=r.d.mhsKel||'(tanpa kelompok)';g[k]=g[k]||{n:0,akun:{},kasus:0};g[k].n++;g[k].akun[r.by||'-']=1;if(/^KASUS/.test(r.d.no||''))g[k].kasus++});
+ var ks=Object.keys(g).sort();
+ $('kelBox').innerHTML=ks.length?'<div class="res" style="background:#F2F8FB"><b>Rekap praktikum per kelompok</b><table style="margin-top:6px"><tr><th>Kelompok</th><th>Pemeriksaan</th><th>Akun</th><th>Kasus latihan</th></tr>'+ks.map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+g[k].n+'</td><td>'+Object.keys(g[k].akun).length+'</td><td>'+g[k].kasus+'</td></tr>'}).join('')+'</table><p class="mut" style="margin:6px 0 0">Ketik nama kelompok di kotak cari untuk menyaring.</p></div>':''}
+var CSV3=(function(){var c=[],g={};function add(grp,k,l){c.push([k,l]);g[k]=grp}
+ [['sftCs','SFT chair stand'],['$sftc_cs','Kat. chair stand'],['sftAc','SFT arm curl'],['$sftc_ac','Kat. arm curl'],['sftSt','SFT 2-min step'],['$sftc_st','Kat. 2-min step'],['$sft_csr','SFT chair sit-reach (cm)'],['$sftc_csr','Kat. CSR (R&J)'],['sftBs','SFT back scratch (cm)'],['$sftc_bs','Kat. back scratch'],['sftUg','SFT 8-ft up-and-go'],['$sftc_ug','Kat. 8-ft UG'],['sftCat','Catatan SFT']].forEach(function(x){add('sft',x[0],x[1])});
+ [['spSide','SPPB kaki rapat (s)'],['spSemi','SPPB semi-tandem (s)'],['spTand','SPPB tandem (s)'],['$spBal','SPPB skor keseimbangan'],['spGLen','Lintasan jalan (m)'],['spG1','Jalan 1 (s)'],['spG2','Jalan 2 (s)'],['spGAlat','Alat bantu jalan'],['spGNo','Tidak mampu jalan'],['$spGS','Kecepatan jalan (m/s)'],['$spGPts','SPPB skor jalan'],['spCs','5x chair stand (s)'],['spCsNo','Tidak mampu chair stand'],['$spCPts','SPPB skor chair stand'],['$sppb','SPPB total'],['$sppbc','Kat. SPPB'],['$ppLow','Performa fisik rendah'],['sppbCat','Catatan SPPB']].forEach(function(x){add('sppb',x[0],x[1])});
+ for(var i=1;i<=7;i++)add('fesi','fes'+i,'FES-I '+i);
+ [['$fes','Short FES-I total'],['$fesc','Kat. FES-I'],['fesCat','Catatan FES-I']].forEach(function(x){add('fesi',x[0],x[1])});
+ return {cols:c,grp:g}})();
+var CSV_PRAK=[['$otot','Status otot AWGS 2025'],['$fittPri','Prioritas latihan'],['fittCat','Catatan program latihan'],['modePrak','Praktikum'],['mhsNim','NIM'],['mhsKel','Kelompok'],['mhsKelas','Kelas'],['mhsMk','Mata kuliah'],['mhsDosen','Dosen pembimbing'],['crMasalah','CR masalah'],['crTujuan','CR tujuan'],['crRencana','CR rencana'],['crRefleksi','CR refleksi']];
+/* ================= /TES LANSIA ================= */
+
 
 /* ---------- alamat (Lampung) ---------- */
 function optList(arr,ph){return '<option value="">'+ph+'</option>'+arr.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')}
@@ -873,7 +1146,12 @@ var REFS={
  avers2024:'Avers D, Lott DJ, Brown M. Daniels and Worthingham\'s Muscle Testing: Techniques of Manual Muscle and Physical Performance Testing. 11th ed. St. Louis: Elsevier; 2024.',
  latronico2023:'Latronico N, et al. Critical illness weakness, polyneuropathy and myopathy: diagnosis, treatment, and long-term outcomes. Crit Care. 2023;27:439. doi:10.1186/s13054-023-04676-3',
  phedy2021:'Phedy P, Djaja YP, Tobing SDAL, Gatam L, Librianto D, Fachrisal, et al. Cross-cultural adaptation and psychometric validation of the Indonesian version of the Oswestry Disability Index. Eur Spine J. 2021;30(4):1053–1062. doi:10.1007/s00586-020-06690-3',
- fairbank2000:'Fairbank JCT, Pynsent PB. The Oswestry Disability Index. Spine. 2000;25(22):2940–2952. [acuan klasik, > 5 tahun]'
+ fairbank2000:'Fairbank JCT, Pynsent PB. The Oswestry Disability Index. Spine. 2000;25(22):2940–2952. [acuan klasik, > 5 tahun]',
+ rikli2013:'Rikli RE, Jones CJ. Senior Fitness Test Manual. 2nd ed. Champaign (IL): Human Kinetics; 2013. [acuan klasik, > 5 tahun]',
+ guralnik1994:'Guralnik JM, Simonsick EM, Ferrucci L, et al. A short physical performance battery assessing lower extremity function. J Gerontol. 1994;49(2):M85–M94. doi:10.1093/geronj/49.2.M85 [acuan klasik, > 5 tahun]',
+ kempen2008:'Kempen GIJM, Yardley L, van Haastregt JCM, et al. The Short FES-I: a shortened version of the falls efficacy scale-international to assess fear of falling. Age Ageing. 2008;37(1):45–50. doi:10.1093/ageing/afm157 [acuan klasik, > 5 tahun]',
+ delbaere2010:'Delbaere K, Close JCT, Mikolaizak AS, et al. The Falls Efficacy Scale International (FES-I). A comprehensive longitudinal validation study. Age Ageing. 2010;39(2):210–216. doi:10.1093/ageing/afp225 [acuan klasik, > 5 tahun]',
+ izquierdo2025:'Izquierdo M, de Souto Barreto P, Arai H, et al. Global consensus on optimal exercise recommendations for enhancing healthy longevity in older adults (ICFSR). J Nutr Health Aging. 2025;29(1):100401. doi:10.1016/j.jnha.2024.100401'
 };
 var BASIS={
  vital:{refs:['aha2025','bowen2024','ley2023'],acuan:false,text:'Kategori tekanan darah AHA/ACC 2025: normal &lt; 120/&lt; 80; meningkat 120–129/&lt; 80; hipertensi derajat 1 130–139 atau 80–89; derajat 2 ≥ 140 atau ≥ 90; hipertensi berat &gt; 180/&gt; 120 mmHg. Nadi normal 60–100 x/menit, pernapasan 12–20 x/menit, suhu 36,1–37,2 °C, demam ≥ 37,8 °C, hipotermia &lt; 35 °C (Bowen 2024). Rentang suhu oral biasa pada dewasa 35,95–37,33 °C dan cenderung lebih rendah pada usia lanjut (Ley dkk. 2023).'},
@@ -885,6 +1163,10 @@ var BASIS={
  bbs:{refs:['wfg2022','beck2022','berg1992'],acuan:true,text:'Skor total 0–56 dengan kategori klasik Berg (1992). World Falls Guidelines 2022 memakai BBS untuk asesmen keseimbangan terstruktur; tinjauan payung 2022 menyimpulkan tidak ada satu tes keseimbangan yang dapat memprediksi jatuh dengan pasti.'},
  tug:{refs:['wfg2022'],acuan:false,text:'TUG &gt; 15 detik = ambang risiko jatuh menurut World Falls Guidelines 2022 (GRADE 1B, alternatif kecepatan berjalan &lt; 0,8 m/s).'},
  mmt:{refs:['avers2024','latronico2023'],acuan:false,text:'Gradasi kekuatan 0–5 mengikuti Daniels &amp; Worthingham (2024). MRC Sum Score (12 gerakan, 0–60): grade minus dihitung satu tingkat lebih rendah; &lt; 48 adalah ambang kelemahan bermakna pada konteks ICU (Latronico dkk. 2023).'},
+ sft:{refs:['rikli2013','xu2022'],acuan:true,text:'Rentang normal Senior Fitness Test = persentil 25–75 per kelompok usia 5 tahunan dan jenis kelamin dari lansia Amerika (Rikli &amp; Jones 2013); nilai chair sit-and-reach dan back scratch dikonversi dari inci ke cm. Norma lansia Asia (Xu dkk. 2022) dapat berbeda, sehingga kategori bersifat acuan.'},
+ sppb:{refs:['awgs2025','guralnik1994','wfg2022'],acuan:false,text:'Skor SPPB 0–12 mengikuti Guralnik dkk. (1994). Indikator performa fisik rendah AWGS 2025: SPPB ≤ 9, kecepatan jalan 6 m &lt; 1,0 m/s, atau 5× chair stand ≥ 12 detik; pada AWGS 2025 performa fisik menjadi indikator luaran, sedangkan diagnosis sarkopenia cukup massa otot rendah + kekuatan rendah. Kecepatan jalan &lt; 0,8 m/s menandai risiko jatuh (World Falls Guidelines 2022).'},
+ fesi:{refs:['kempen2008','delbaere2010','wfg2022'],acuan:true,text:'Short FES-I 7 item, skor 7–28 (Kempen dkk. 2008). Titik potong 7–8 rendah, 9–13 sedang, 14–28 tinggi (Delbaere dkk. 2010). World Falls Guidelines 2022 menganjurkan penilaian kekhawatiran jatuh sebagai bagian asesmen risiko jatuh.'},
+ fitt:{refs:['acsm2025','izquierdo2025','wfg2022'],acuan:false,text:'Rekomendasi FITT lansia: aerobik intensitas sedang 150–300 menit/minggu, latihan kekuatan progresif 2–3 hari/minggu, keseimbangan/fungsional ≥ 3 hari/minggu, fleksibilitas ≥ 2 hari/minggu (ACSM 2025; konsensus ICFSR 2025). Program keseimbangan dan fungsional progresif ≥ 3 kali/minggu untuk pencegahan jatuh (World Falls Guidelines 2022).'},
  odi:{refs:['phedy2021','fairbank2000'],acuan:true,text:'ODI versi Indonesia telah divalidasi (Phedy dkk. 2021). Kategori skor (minimal, sedang, berat, sangat berat, terbatas di tempat tidur) mengikuti Fairbank &amp; Pynsent (2000).'}
 };
 function refShort(k){var r=REFS[k];var m=r.match(/^([^,.]+?)(?:,| ;|;|\.)/);var y=r.match(/(19|20)\d\d/);return (m?m[1].replace(/ [A-Z]{1,4}$/,''):k)+' '+(y?y[0]:'')}
@@ -893,9 +1175,9 @@ function basisBlock(id){var b=BASIS[id];if(!b)return '';
 function initBasis(){document.querySelectorAll('.basis[data-basis]').forEach(function(el){el.innerHTML=basisBlock(el.getAttribute('data-basis'))})}
 function basisSummaryHTML(){var sel=TESTS.filter(function(t){return has(t.id)&&BASIS[t.id]});if(!sel.length)return '';
  return '<div class="basis"><b>Dasar ilmiah hasil di atas</b>'+sel.map(function(t){var b=BASIS[t.id];return '<div style="margin-top:6px"><b>'+t.label+'.</b> '+b.text+(b.acuan?' <span class="acuan">kategori bersifat acuan</span>':'')+'</div>'}).join('')+'<p class="mut" style="margin:6px 0 0">Daftar pustaka lengkap tercantum di cetakan PDF.</p></div>'}
-function usedRefs(){var keys=[];TESTS.forEach(function(t){if(has(t.id)&&BASIS[t.id])BASIS[t.id].refs.forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
+function usedRefs(){var keys=[];TESTS.concat([{id:'fitt'}]).forEach(function(t){if((t.id==='fitt'||has(t.id))&&BASIS[t.id])BASIS[t.id].refs.forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
  return keys.sort(function(a,b){return REFS[a].localeCompare(REFS[b])})}
-function basisPrintHTML(){var sel=TESTS.filter(function(t){return has(t.id)&&BASIS[t.id]});if(!sel.length)return '';
+function basisPrintHTML(){var sel=TESTS.filter(function(t){return has(t.id)&&BASIS[t.id]});if(!sel.length)return '';sel=sel.concat([{id:'fitt',label:'Rekomendasi latihan (FITT)'}]);
  var acu=sel.some(function(t){return BASIS[t.id].acuan});
  return '<div class="lamp"><h2>Lampiran – Dasar Ilmiah Interpretasi</h2>'+sel.map(function(t){var b=BASIS[t.id];return '<p><b>'+t.label+'.</b> '+b.text+(b.acuan?' <i>(Kategori bersifat acuan.)</i>':'')+'</p>'}).join('')+
   (acu?'<p><i>Kategori bersifat acuan: norma berasal dari populasi di luar Indonesia atau dari acuan klasik; tafsirkan bersama penilaian klinis.</i></p>':'')+
@@ -1006,6 +1288,7 @@ function calc(){
   $('skoRes').innerHTML=sh.join('<br>');}
  calcVital(o);
  calc2(o);
+ calc3(o);
  // rekap
  var rows=[];
  if(has('vital')){rows.push(['Tekanan darah',o.tvS==null||o.tvD==null?'–':Math.round(o.tvS)+'/'+Math.round(o.tvD)+' mmHg',tag(o.tvBP)],['Nadi',o.tvHR==null?'–':o.tvHR+' x/mnt',tag(o.tvHRc)],['Pernapasan',o.tvRR==null?'–':o.tvRR+' x/mnt',tag(o.tvRRc)],['Suhu',o.tvT==null?'–':f1(o.tvT)+' °C',tag(o.tvTc)]);if(o.tvClear)rows.push(['Kelayakan tes',o.tvClear,''])}
@@ -1016,6 +1299,7 @@ function calc(){
  if(has('bia')&&o.smi!=null)rows.push(['SMI (ASM/TB²)',f1(o.smi)+' kg/m²',tag(o.smic)]);
  if(o.sarko)rows.push(['Sarkopenia (AWGS 2025)','Massa otot & kekuatan rendah','<span class="tag t-bad">Memenuhi kriteria</span>']);
  rows2(o,rows);
+ rows3(o,rows);
  if(!rows.length)rows.push(['<i>Belum ada tes dipilih (lihat tab Identitas)</i>','','']);
  $('rekap').innerHTML='<p style="margin:0 0 6px"><b>'+($('nama').value||'(tanpa nama)')+'</b> · '+(s==='L'?'Laki-laki':s==='P'?'Perempuan':'–')+' · '+(a||'–')+' th</p><table><tr><th>Pemeriksaan</th><th>Hasil</th><th>Kategori</th></tr>'+
   rows.map(function(r){return '<tr><td style="text-align:left">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table>'+basisSummaryHTML();
@@ -1023,7 +1307,7 @@ function calc(){
 }
 
 /* ---------- state ---------- */
-function fields(){return Array.prototype.slice.call(document.querySelectorAll('main input, main textarea, main select')).filter(function(e){return (e.id||e.name)&&e.id!=='recSearch'&&e.name!=='recView'})}
+function fields(){return Array.prototype.slice.call(document.querySelectorAll('main input, main textarea, main select')).filter(function(e){return (e.id||e.name)&&e.id!=='recSearch'&&e.id!=='kasusSel'&&e.name!=='recView'})}
 function collect(){var d={};fields().forEach(function(e){if(e.type==='radio'){if(e.checked)d['r_'+e.name]=e.value}else if(e.type==='checkbox')d[e.id]=e.checked;else d[e.id]=e.value});return d}
 function fill(d){fields().forEach(function(e){if(e.type==='radio')e.checked=d['r_'+e.name]===e.value||(!d['r_'+e.name]&&((e.name==='gripMode'&&e.value==='max')||(e.name==='skoPos'&&e.value==='Berdiri')||(e.name==='tugMode'&&e.value==='mean')));else if(e.type==='checkbox')e.checked=!!d[e.id];else e.value=d[e.id]!=null?d[e.id]:(e.id==='srOffset'?'0':'')});
  setAddr(d.kab,d.kec,d.kel);$('prov').value='Lampung';
@@ -1041,7 +1325,7 @@ function buildRec(){
  var d=collect(),o=calc();
  var rec={id:editingId||('r'+Date.now()),saved:new Date().toISOString(),by:ME?ME.username:'',d:d,
   sum:{tvS:o.tvS,tvD:o.tvD,tvBP:o.tvBP&&o.tvBP.k,tvHRc:o.tvHRc&&o.tvHRc.k,tvRRc:o.tvRRc&&o.tvRRc.k,tvTc:o.tvTc&&o.tvTc.k,tvClear:o.tvClear||'',srMetode:o.srMetode,smic:o.smic&&o.smic.k,sarko:o.sarko?'Ya':'',gR:o.gR,gL:o.gL,gRc:o.gRc&&o.gRc.k,gLc:o.gLc&&o.gLc.k,awgs:o.awgs||'',sr:o.srBest,src:o.src&&o.src.k,bmi:o.bmi,bmic:o.bmic&&o.bmic.k,fatc:o.fatc&&o.fatc.k,viscc:o.viscc&&o.viscc.k,airc:o.airc&&o.airc.k,atrT:o.atr.T,atrTL:o.atr.TL,atrL:o.atr.L,atrMax:o.atrMax,atrReg:o.atrReg,atrc:o.atrc&&o.atrc.k,po:o.po}};
- sum2(o,rec.sum);return rec;
+ sum2(o,rec.sum);sum3(o,rec.sum);return rec;
 }
 function saveRecord(){
  if(FOREIGN){toast('Data ini milik akun '+FOREIGN+'. Admin hanya dapat melihat/mencetak; perubahan dilakukan oleh akun pemiliknya.');return}
@@ -1076,11 +1360,11 @@ function renderRecs(force){
 }
 function drawRecs(){
  var all=curList(),q=($('recSearch').value||'').toLowerCase().trim();
- var recs=q?all.filter(function(r){return [r.d.nama,r.d.no,r.d.kec,r.d.kab,r.d.kel,r.by].join(' ').toLowerCase().indexOf(q)>=0}):all;
+ var recs=q?all.filter(function(r){return [r.d.nama,r.d.no,r.d.kec,r.d.kab,r.d.kel,r.by,r.d.mhsKel,r.d.mhsNim,r.d.pemeriksa].join(' ').toLowerCase().indexOf(q)>=0}):all;
  var akun={};all.forEach(function(r){akun[r.by||'-']=1});
  $('recOwner').innerHTML=(VIEW==='all'?'<b>Semua akun</b> ('+Object.keys(akun).length+' akun) · ':'Akun: <b>'+esc(ME.username)+'</b> · ')+all.length+' pengukuran'+(q?' · '+recs.length+' cocok':'');
  $('recList').innerHTML=recs.length?recs.map(function(r){return '<div class="rec"><div><b>'+esc(r.d.nama||'(tanpa nama)')+'</b> '+(r.d.no?'· '+esc(r.d.no):'')+'<br><small>'+(r.d.tglperiksa||r.saved.slice(0,10))+' · '+(r.d.r_jk||'-')+' · '+(r.d.usia||'-')+' th'+(r.d.kec?' · '+esc(r.d.kec):'')+'<br>'+esc(testsOf(r.d))+(VIEW==='all'?' · akun <b>'+esc(r.by||'-')+'</b>':'')+'</small></div>'+(VIEW==='all'&&r._uid!==ME.uid?'<button onclick="openRec(\''+r.id+'\',false)">Lihat</button>':'<button onclick="openRec(\''+r.id+'\')">Buka</button><button class="x" onclick="delRec(\''+r.id+'\')">Hapus</button>')+'</div>'}).join(''):'<p class="mut">'+(q?'Tidak ada data yang cocok.':'Belum ada data tersimpan.')+'</p>';
- drawLegacy();
+ drawLegacy();drawKel(all);
 }
 function testsOf(d){var old=d.tGrip===undefined;return TESTS.filter(function(t){return old?['grip','sr','bia','sko'].indexOf(t.id)>=0:!!d[t.cb]}).map(function(t){return t.short}).join(' · ')}
 /* data lama (versi sebelum login) */
@@ -1104,6 +1388,7 @@ var COLGRP={};[['vital',['tvPos','tvLengan','tvS1','tvD1','tvS2','tvD2','$tvS','
  ['bia',['bb','$bmi','$bmic','fat','$fatc','subq','visc','$viscc','otot','smr','ffm','tulang','air','$airc','protein','bmr','bodyage','smi','$smic','$sarko','biaCat']],['sko',['skoAlat','r_skoPos','atrT1','atrT2','atrTs','$atrT','atrTL1','atrTL2','atrTLs','$atrTL','atrL1','atrL2','atrLs','$atrL','$atrMax','$atrReg','$atrc','$po','lld','skoCat']]].forEach(function(g){g[1].forEach(function(k){COLGRP[k]=g[0]})});
 CSV_COLS.splice(13,0,['$$tests','Tes dilakukan']);
 (function(){var i=CSV_COLS.findIndex(function(c){return c[0]==='gripCat'});Array.prototype.splice.apply(CSV_COLS,[i,0].concat(CSV2.cols));for(var k in CSV2.grp)COLGRP[k]=CSV2.grp[k]})();
+(function(){var i=CSV_COLS.findIndex(function(c){return c[0]==='$m6Dist'});i=CSV_COLS.findIndex(function(c){return c[0]==='m6Cat'})+1;Array.prototype.splice.apply(CSV_COLS,[i,0].concat(CSV3.cols));for(var k in CSV3.grp)COLGRP[k]=CSV3.grp[k];CSV_COLS.push.apply(CSV_COLS,CSV_PRAK)})();
 function colVal(r,k){if(k==='$$by')return r.by;if(k==='$$tests')return testsOf(r.d);var g=COLGRP[k];if(g){var t=TESTS.find(function(x){return x.id===g});if(r.d[t.cb]===false)return ''}return k[0]==='$'?r.sum[k.slice(1)]:r.d[k]}
 function cell(v){if(v==null)v='';if(v===true)v='Ya';if(v===false)v='';if(typeof v==='number')v=(Math.round(v*100)/100).toString();v=String(v);if(/^-?\d+(\.\d+)?$/.test(v))v=v.replace('.',',');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function exportCSV(){
@@ -1124,7 +1409,7 @@ function shareCurrent(){
  (has('vital')?'TD: '+(o.tvS==null?'-':Math.round(o.tvS)+'/'+Math.round(o.tvD))+' mmHg ('+(o.tvBP?o.tvBP.k:'-')+'), nadi '+(o.tvHR||'-')+', napas '+(o.tvRR||'-')+', suhu '+f1(o.tvT)+' °C'+(o.tvClear?' – '+o.tvClear:'')+'\n':'')+(has('grip')?'Hand grip kanan: '+f1(o.gR)+' kg ('+(o.gRc?o.gRc.k:'-')+')\nHand grip kiri: '+f1(o.gL)+' kg ('+(o.gLc?o.gLc.k:'-')+')\n':'')+
  (has('sr')?(o.srMetode==='kursi'?'Chair sit-and-reach: ':'Sit-and-reach: ')+f1(o.srBest)+' cm ('+(o.src?o.src.k:'-')+')\n':'')+
  (has('bia')?'IMT: '+f1(o.bmi)+' ('+(o.bmic?o.bmic.k:'-')+')\nLemak tubuh: '+f1(num('fat'))+'%\nLemak viseral: '+f1(num('visc'))+'\nMassa otot: '+f1(num('otot'))+' kg\n':'')+
- (has('sko')?'Scoliometer (ATR maks.): '+(o.atrMax==null?'-':f1(o.atrMax)+'° '+o.atrReg+' ('+o.atrc.k+')')+'\n':'')+share2(o)+'\nKesimpulan: '+($('kesimpulan').value||'-')+'\nPemeriksa: '+($('pemeriksa').value||'-');
+ (has('sko')?'Scoliometer (ATR maks.): '+(o.atrMax==null?'-':f1(o.atrMax)+'° '+o.atrReg+' ('+o.atrc.k+')')+'\n':'')+share2(o)+share3(o)+'\nKesimpulan: '+($('kesimpulan').value||'-')+'\nPemeriksa: '+($('pemeriksa').value||'-');
  if(window.Android&&Android.shareText)Android.shareText('Hasil PHYSIO-METRICS',t);else if(navigator.share)navigator.share({text:t});else alert(t);
 }
 
@@ -1135,7 +1420,7 @@ function doPrint(){
  function tr(a,b){return '<tr><td style="width:40%">'+a+'</td><td>'+b+'</td></tr>'}
  function k(c){return c?c.k:'–'}
  var sk=[['sk1','Nyeri/cedera akut tangan–pergelangan'],['sk2','Nyeri punggung bawah akut/HNP'],['sk3','Pasca operasi < 3 bulan'],['sk4','Hipertensi tidak terkontrol'],['sk5','Alat pacu jantung/implan'],['sk6','Hamil']].filter(function(x){return $(x[0]).checked}).map(function(x){return x[1]});
- var li=0;function L(){return 'ABCDEFGHIJKLMN'[li++]+'. '}
+ var li=0;function L(){return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[li++]+'. '}
  var h='<div style="text-align:center"><img src="logo.png" style="height:80px"></div><h1>PHYSIO-METRICS UM METRO</h1><div class="sub" style="margin-bottom:2px"><b>Lembar Hasil Pemeriksaan Fisik</b></div><div class="sub">'+TESTS.filter(function(t){return has(t.id)}).map(function(t){return t.label}).join(' · ')+'<br>Prodi D3 Fisioterapi – FIKes Universitas Muhammadiyah Metro</div>'+
  '<h2>'+L()+'Identitas Klien</h2><table>'+tr('No. Responden/RM',v('no'))+tr('Nama',v('nama'))+tr('Jenis kelamin',s==='L'?'Laki-laki':s==='P'?'Perempuan':'–')+tr('Tanggal lahir / Usia',v('tgllahir')+' / '+v('usia')+' th')+tr('Alamat',esc(alamatLengkap())||'–')+tr('No. HP',v('hp'))+tr('Tinggi badan',v('tb')+' cm')+tr('Tangan dominan',v('dominan'))+tr('Pekerjaan/olahraga',v('pekerjaan'))+tr('Riwayat',v('riwayat'))+tr('Tanggal & jam',v('tglperiksa')+' '+v('jam'))+tr('Pemeriksa',v('pemeriksa'))+tr('Skrining keamanan',sk.length?sk.join(', '):'Tidak ada')+'</table>'+
  (has('vital')?'<h2>'+L()+'Tanda Vital (Skrining Awal)</h2><table><tr><th>Parameter</th><th>Hasil</th><th>Kategori</th></tr>'+[['Tekanan darah ('+($('tvPos').value||'duduk').toLowerCase()+(($('tvLengan').value)?', lengan '+$('tvLengan').value.toLowerCase():'')+')',(o.tvS==null||o.tvD==null?'–':Math.round(o.tvS)+'/'+Math.round(o.tvD)+' mmHg')+' <span style="font-size:9pt">('+v('tvS1')+'/'+v('tvD1')+'; '+v('tvS2')+'/'+v('tvD2')+')</span>',k(o.tvBP)],['Nadi',(o.tvHR==null?'–':o.tvHR+' x/menit')+(($('tvIrama').value)?', '+$('tvIrama').value.toLowerCase():''),k(o.tvHRc)],['Pernapasan',o.tvRR==null?'–':o.tvRR+' x/menit',k(o.tvRRc)],['Suhu',(o.tvT==null?'–':f1(o.tvT)+' °C')+(($('tvRute').value)?' ('+$('tvRute').value.toLowerCase()+')':''),k(o.tvTc)]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table><p>Kelayakan melanjutkan tes: <b>'+(o.tvClear||'–')+'</b>'+(o.tvStop.length?' ('+o.tvStop.join(', ')+')':o.tvWarn.length?' ('+o.tvWarn.join(', ')+')':'')+'. Catatan: '+v('tvCat')+'</p>':'')+
@@ -1152,7 +1437,7 @@ function doPrint(){
  '<table><tr><th>Regio</th><th>Ukur 1</th><th>Ukur 2</th><th>Sisi</th><th>ATR</th><th>Kategori</th></tr>'+
  [['T','Torakal'],['TL','Torako-lumbal'],['L','Lumbal']].map(function(r){return '<tr><td>'+r[1]+'</td><td>'+v('atr'+r[0]+'1')+'</td><td>'+v('atr'+r[0]+'2')+'</td><td>'+v('atr'+r[0]+'s')+'</td><td>'+(o.atr[r[0]]==null?'–':f1(o.atr[r[0]])+'°')+'</td><td>'+k(atrCat(o.atr[r[0]]))+'</td></tr>'}).join('')+
  '</table><p>ATR maksimal: '+(o.atrMax==null?'–':f1(o.atrMax)+'° ('+o.atrReg+') – '+o.atrc.k+'; '+o.atrc.t)+'. Catatan: '+v('skoCat')+'</p>':'')+
- print2(o,L,k)+
+ print2(o,L,k)+print3(o,L,k)+printFitt(o,L)+printPrak(L)+
  '<h2>'+L()+'Kesimpulan / Rencana Tindak Lanjut</h2><p style="min-height:50px;white-space:pre-wrap">'+v('kesimpulan')+'</p>'+
  '<div class="sign"><div>Klien / Responden<br><br><br><br>( '+v('nama')+' )</div><div>Metro, '+v('tglperiksa')+'<br>Pemeriksa<br><br><br>( '+v('pemeriksa')+' )</div></div>'+basisPrintHTML();
  $('print').innerHTML=h;
@@ -1176,7 +1461,7 @@ document.querySelector('main').addEventListener('change',function(){calc();saveD
 
 initBasis();
 /* ---------- akun ---------- */
-var APP_VERSION='5.0 (20 Des 2026)';
+var APP_VERSION='6.0 (20 Des 2026)';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='app.local'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var DEFAULT_CONFIG={apiKey:"AIzaSyDm_HcF1wc8oK7lahzJQCJCTlvrZJXJsJc",authDomain:"fisioterapi-ummetro.firebaseapp.com",projectId:"fisioterapi-ummetro",storageBucket:"fisioterapi-ummetro.firebasestorage.app",messagingSenderId:"411291393908",appId:"1:411291393908:web:0a2e99907fc6357a88d621"}; /* bisa diisi konfigurasi Firebase bawaan saat build */
 var ME=null;
