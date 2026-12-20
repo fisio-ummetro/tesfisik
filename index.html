@@ -338,21 +338,32 @@ nav button{color:#b9c6e6}
   <div class="seg"><label><input type="radio" name="gripMode" value="max" checked><span>Tertinggi</span></label><label><input type="radio" name="gripMode" value="mean"><span>Rata-rata</span></label></div>
   <div class="res" id="gripRes">Isi jenis kelamin, usia, dan hasil percobaan.</div>
   <label>Catatan</label><textarea id="gripCat"></textarea>
-  <details><summary>Lihat norma kekuatan genggam (dewasa dan lansia)</summary>
+  <details><summary>Lihat kategori dan norma kekuatan genggam</summary>
    <p><b>A. Pra-lansia dan lansia (≥ 50 th) – ambang AWGS 2025</b></p>
    <table><tr><th>Usia</th><th>Laki-laki</th><th>Perempuan</th></tr>
    <tr><td>50–64 th</td><td>&lt; 34 kg</td><td>&lt; 20 kg</td></tr>
    <tr><td>≥ 65 th</td><td>&lt; 28 kg</td><td>&lt; 18 kg</td></tr></table>
    <p class="mut">Di bawah ambang = kekuatan genggam rendah (dasar penilaian sarkopenia).</p>
-   <p><b>B. Dewasa (20–49 th) – persentil Asia (Grgic dkk. 2026), kg</b></p>
-   <table><tr><th>Usia</th><th>L P20</th><th>L P50</th><th>L P80</th><th>P P20</th><th>P P50</th><th>P P80</th></tr>
-   <tr><td>20–24</td><td>34</td><td>40</td><td>47</td><td>20</td><td>25</td><td>30</td></tr>
-   <tr><td>25–29</td><td>35</td><td>41</td><td>48</td><td>20</td><td>25</td><td>30</td></tr>
-   <tr><td>30–34</td><td>35</td><td>42</td><td>49</td><td>20</td><td>25</td><td>30</td></tr>
-   <tr><td>35–39</td><td>35</td><td>42</td><td>48,9</td><td>20</td><td>25</td><td>30</td></tr>
-   <tr><td>40–44</td><td>33</td><td>41</td><td>48</td><td>19</td><td>24</td><td>29</td></tr>
-   <tr><td>45–49</td><td>29,5</td><td>36</td><td>43,5</td><td>18,5</td><td>23,5</td><td>28,5</td></tr></table>
-   <p class="mut">&lt; P20 = di bawah norma; P20–P80 = rata-rata; &gt; P80 = di atas rata-rata. Untuk usia ≥ 50 th, posisi persentil Asia ditampilkan sebagai informasi tambahan.</p></details>
+   <p><b>Kategori semua usia – persentil Asia (Grgic dkk. 2026), kg</b></p>
+   <div style="overflow-x:auto"><table><tr><th rowspan="2">Usia</th><th colspan="4">Laki-laki</th><th colspan="4">Perempuan</th></tr><tr><th>P20</th><th>P40</th><th>P60</th><th>P80</th><th>P20</th><th>P40</th><th>P60</th><th>P80</th></tr>
+   <tr><td>20–24</td><td>34</td><td>39</td><td>42</td><td>47</td><td>20</td><td>24</td><td>26</td><td>30</td></tr>
+   <tr><td>25–29</td><td>35</td><td>40</td><td>43</td><td>48</td><td>20</td><td>24</td><td>27</td><td>30</td></tr>
+   <tr><td>30–34</td><td>35</td><td>40</td><td>44</td><td>49</td><td>20</td><td>24</td><td>27</td><td>30</td></tr>
+   <tr><td>35–39</td><td>35</td><td>40</td><td>44</td><td>48,9</td><td>20</td><td>23,5</td><td>26</td><td>30</td></tr>
+   <tr><td>40–44</td><td>33</td><td>39</td><td>43</td><td>48</td><td>19</td><td>22,5</td><td>25</td><td>29</td></tr>
+   <tr><td>45–49</td><td>29,5</td><td>34</td><td>38,5</td><td>43,5</td><td>18,5</td><td>22</td><td>25</td><td>28,5</td></tr>
+   <tr><td>50–54</td><td>27,5</td><td>32,5</td><td>36,8</td><td>42</td><td>17</td><td>20,5</td><td>23,5</td><td>27</td></tr>
+   <tr><td>55–59</td><td>26</td><td>31,5</td><td>36</td><td>41</td><td>16,5</td><td>20</td><td>23</td><td>27</td></tr>
+   <tr><td>60–64</td><td>24,5</td><td>29</td><td>33,5</td><td>39</td><td>15,5</td><td>19</td><td>21,5</td><td>25</td></tr>
+   <tr><td>65–69</td><td>22,5</td><td>27</td><td>31</td><td>36</td><td>14,5</td><td>17,5</td><td>20</td><td>24</td></tr>
+   <tr><td>70–74</td><td>20,5</td><td>25</td><td>29,5</td><td>34</td><td>13,5</td><td>16,5</td><td>19,5</td><td>22,1</td></tr>
+   <tr><td>75–79</td><td>20</td><td>24</td><td>28</td><td>32,5</td><td>12</td><td>15</td><td>18</td><td>21</td></tr>
+   <tr><td>80–84</td><td>17,9</td><td>22</td><td>25,7</td><td>30</td><td>11</td><td>14</td><td>16</td><td>19,5</td></tr>
+   <tr><td>85–89</td><td>15</td><td>19,5</td><td>22</td><td>27</td><td>10</td><td>12,5</td><td>15</td><td>18</td></tr>
+   <tr><td>90–94</td><td>13,5</td><td>16,5</td><td>20</td><td>24</td><td>9</td><td>11</td><td>13,5</td><td>16</td></tr>
+   <tr><td>95–99</td><td>13</td><td>16</td><td>19</td><td>22</td><td>7,5</td><td>9,9</td><td>12</td><td>14,5</td></tr>
+   <tr><td>≥ 100</td><td>12,5</td><td>14</td><td>18,3</td><td>20</td><td>7,2</td><td>10</td><td>10,5</td><td>14</td></tr></table></div>
+   <p class="mut">&lt; P20 kurang sekali · P20–P40 kurang · P40–P60 sedang · P60–P80 baik · &gt; P80 baik sekali. Usia ≥ 50 th juga dinilai dengan ambang AWGS 2025 (tabel di atas).</p></details>
   <div class="basis" data-basis="grip"></div>
  </div>
 </section>
@@ -1153,7 +1164,7 @@ function domains(o){
  var D={kek:{n:'Kekuatan',x:[]},dt:{n:'Daya tahan',x:[]},flx:{n:'Fleksibilitas',x:[]},kes:{n:'Keseimbangan',x:[]},kom:{n:'Komposisi tubuh',x:[]}};
  function add(k,l,t){if(l)D[k].x.push({l:l,t:t})}
  var sf=o.sft||{};function sl(k){var x=sf[k];return x&&x.c&&x.c.r?(x.c.low?1:3):null}
- if(has('grip')){var gc=gripCut(sex(),age());if(gc!=null&&(o.gR!=null||o.gL!=null))add('kek',o.gripLow?1:3,'Hand grip');else{var gp=gripPct(Math.max(o.gR||0,o.gL||0),sex(),age());if(gp&&(o.gR!=null||o.gL!=null))add('kek',gp.c==='t-warn'?1:3,'Hand grip')}}
+ if(has('grip')){var gc=gripCut(sex(),age());if(gc!=null&&(o.gR!=null||o.gL!=null))add('kek',o.gripLow?1:3,'Hand grip');else{var gp=gripPct(Math.max(o.gR||0,o.gL||0),sex(),age());if(gp&&(o.gR!=null||o.gL!=null))add('kek',gp.lv<=1?1:gp.lv===2?2:3,'Hand grip')}}
  if(has('sft')){add('kek',sl('cs'),'Chair stand');add('kek',sl('ac'),'Arm curl');add('dt',sl('st'),'2-minute step');add('flx',sl('csr'),'Chair sit-and-reach');add('flx',sl('bs'),'Back scratch');add('kes',sl('ug'),'8-ft up-and-go')}
  if(has('sppb')){if(o.spCsT!=null||$('spCsNo').checked)add('kek',o.csLow?1:3,'5× chair stand');if(o.sppb!=null)add('kes',o.sppb<=6?1:o.sppb<=9?2:3,'SPPB');if(o.spGS!=null)add('kes',o.spGS<0.8?1:o.spGS<1?2:3,'Kecepatan jalan')}
  if(has('mmt')&&o.mmtWeak)add('kek',o.mmtWeak.length?2:3,'MMT');
@@ -1288,17 +1299,17 @@ var cur='identitas', editingId=null;
 
 /* ---------- Hand grip: AWGS 2025 ---------- */
 function gripCut(sex,age){if(!sex||!age)return null;if(age>=65)return sex==='L'?28:18;if(age>=50)return sex==='L'?34:20;return null}
-/* Persentil Asia (Grgic dkk. 2026): [usia min, P20, P50, P80] */
-var HGS_ASIA={L:[[20,34,40,47],[25,35,41,48],[30,35,42,49],[35,35,42,48.9],[40,33,41,48],[45,29.5,36,43.5],[50,27.5,34.5,42],[55,26,33.5,41],[60,24.5,31,39],[65,22.5,29,36],[70,20.5,27.5,34],[75,20,26,32.5],[80,17.9,24,30],[85,15,21,27],[90,13.5,18.5,24]],
- P:[[20,20,25,30],[25,20,25,30],[30,20,25,30],[35,20,25,30],[40,19,24,29],[45,18.5,23.5,28.5],[50,17,22,27],[55,16.5,21.5,27],[60,15.5,20,25],[65,14.5,19,24],[70,13.5,18,22.1],[75,12,16.8,21],[80,11,15,19.5],[85,10,14,18],[90,9,12,16]]};
+/* Persentil Asia (Grgic dkk. 2026): [usia min, P20, P40, P50, P60, P80] */
+var HGS_ASIA={L:[[20,34,39,40,42,47],[25,35,40,41,43,48],[30,35,40,42,44,49],[35,35,40,42,44,48.9],[40,33,39,41,43,48],[45,29.5,34,36,38.5,43.5],[50,27.5,32.5,34.5,36.8,42],[55,26,31.5,33.5,36,41],[60,24.5,29,31,33.5,39],[65,22.5,27,29,31,36],[70,20.5,25,27.5,29.5,34],[75,20,24,26,28,32.5],[80,17.9,22,24,25.7,30],[85,15,19.5,21,22,27],[90,13.5,16.5,18.5,20,24],[95,13,16,18,19,22],[100,12.5,14,15.8,18.3,20]],
+ P:[[20,20,24,25,26,30],[25,20,24,25,27,30],[30,20,24,25,27,30],[35,20,23.5,25,26,30],[40,19,22.5,24,25,29],[45,18.5,22,23.5,25,28.5],[50,17,20.5,22,23.5,27],[55,16.5,20,21.5,23,27],[60,15.5,19,20,21.5,25],[65,14.5,17.5,19,20,24],[70,13.5,16.5,18,19.5,22.1],[75,12,15,16.8,18,21],[80,11,14,15,16,19.5],[85,10,12.5,14,15,18],[90,9,11,12,13.5,16],[95,7.5,9.9,11,12,14.5],[100,7.2,10,10,10.5,14]]};
 function gripNorm(sex,age){if(!sex||!age||age<20)return null;var t=HGS_ASIA[sex],r=t[0];for(var i=0;i<t.length;i++)if(age>=t[i][0])r=t[i];return r}
+function gripGrp(r){return r[0]>=100?'≥ 100 th':r[0]+'–'+(r[0]+4)+' th'}
 function gripPct(v,sex,age){var r=gripNorm(sex,age);if(v==null||!r)return null;
- if(v<r[1])return {k:'Di bawah norma (< P20)',c:'t-warn',r:r};if(v>r[3])return {k:'Di atas rata-rata (> P80)',c:'t-ok',r:r};return {k:'Rata-rata (P20–P80)',c:'t-ok',r:r}}
+ if(v<r[1])return {k:'Kurang sekali (< P20)',c:'t-bad',r:r,lv:1};if(v<r[2])return {k:'Kurang (P20–P40)',c:'t-warn',r:r,lv:2};
+ if(v<r[4])return {k:'Sedang (P40–P60)',c:'t-ok',r:r,lv:3};if(v<=r[5])return {k:'Baik (P60–P80)',c:'t-ok',r:r,lv:4};return {k:'Baik sekali (> P80)',c:'t-ok',r:r,lv:5}}
 function gripCat(v,sex,age){
  if(v==null||!sex||!age)return null;
- var c=gripCut(sex,age);
- if(c==null){var p=gripPct(v,sex,age);return p||{k:'Tanpa norma (< 20 th)',c:''}}
- return v<c?{k:'Rendah (< '+c+' kg)',c:'t-bad',cut:c}:{k:'Tidak rendah',c:'t-ok',cut:c};
+ var p=gripPct(v,sex,age);return p||{k:'Tanpa norma (< 20 th)',c:''};
 }
 /* ---------- Chair sit-and-reach: persentil Xu dkk. 2022 [usia min, P25, P50, P75] ---------- */
 var CSR={L:[[60,-9.0,0.0,5.0],[65,-9.0,0.0,4.0],[70,-12.0,-3.0,2.5],[75,-9.3,-3.0,3.6],[80,-12.0,-6.0,2.4]],
@@ -1373,16 +1384,17 @@ var BASIS={
 };
 function refShort(k){var r=REFS[k];var m=r.match(/^([^,.]+?)(?:,| ;|;|\.)/);var y=r.match(/(19|20)\d\d/);return (m?m[1].replace(/ [A-Z]{1,4}$/,''):k)+' '+(y?y[0]:'')}
 /* Dasar ilmiah hand grip menyesuaikan kelompok usia klien */
-var GRIP_ALL='Interpretasi dipisah menurut kelompok usia. (1) Pra-lansia (50–59 th) dan lansia (≥ 60 th): ambang kekuatan genggam rendah AWGS 2025, yaitu usia ≥ 65 tahun laki-laki &lt; 28 kg dan perempuan &lt; 18 kg, usia 50–64 tahun laki-laki &lt; 34 kg dan perempuan &lt; 20 kg. (2) Dewasa (20–49 th): norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; 277.921 orang dari 12 negara, termasuk Indonesia); di bawah P20 = di bawah norma, P20–P80 = rata-rata, di atas P80 = di atas rata-rata. Isi usia klien agar hanya dasar ilmiah kelompoknya yang ditampilkan.';
+var GRIP_ALL='Interpretasi dipisah menurut kelompok usia. Semua usia ≥ 20 tahun dikategorikan dengan norma persentil Asia (Grgic dkk., 2026). (1) Pra-lansia (50–59 th) dan lansia (≥ 60 th): selain kategori persentil, dipakai ambang kekuatan genggam rendah AWGS 2025, yaitu usia ≥ 65 tahun laki-laki &lt; 28 kg dan perempuan &lt; 18 kg, usia 50–64 tahun laki-laki &lt; 34 kg dan perempuan &lt; 20 kg. (2) Dewasa (20–49 th): norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; 277.921 orang dari 12 negara, termasuk Indonesia) dengan 5 kategori: &lt; P20 kurang sekali, P20–P40 kurang, P40–P60 sedang, P60–P80 baik, &gt; P80 baik sekali. Isi usia klien agar hanya dasar ilmiah kelompoknya yang ditampilkan.';
 function gripBasis(){var a=age(),sx=sex();
  if(!a)return {refs:['awgs2025','grgic2026'],text:GRIP_ALL};
  if(a<20)return {refs:['grgic2026','tomkinson2025'],text:'Klien berusia di bawah 20 tahun. Norma kekuatan genggam dewasa Asia (Grgic dkk., 2026) dan ambang AWGS 2025 baru berlaku mulai usia 20 tahun, sehingga aplikasi tidak memberi kategori. Hasil dicatat sebagai data dasar untuk dibandingkan pada pemeriksaan ulang.'};
- var n=gripNorm('L',a),f=gripNorm('P',a),g=n[0]+'–'+(n[0]+4)+' th';
- function nv(r){return 'P20 '+f1(r[1])+' kg, P50 '+f1(r[2])+' kg, P80 '+f1(r[3])+' kg'}
+ var n=gripNorm('L',a),f=gripNorm('P',a),g=gripGrp(n);
+ var KAT=' Kategori: di bawah P20 = kurang sekali; P20–P40 = kurang; P40–P60 = sedang; P60–P80 = baik; di atas P80 = baik sekali (pembagian kuintil seperti klasifikasi kebugaran ACSM; P20 lazim dipakai sebagai batas nilai rendah).';
+ function nv(r){return 'P20 '+f1(r[1])+', P40 '+f1(r[2])+', P60 '+f1(r[4])+', P80 '+f1(r[5])+' kg'}
  var both=sx==='L'?'laki-laki: '+nv(n):sx==='P'?'perempuan: '+nv(f):'laki-laki: '+nv(n)+'; perempuan: '+nv(f);
- if(a<50)return {refs:['grgic2026','tomkinson2025'],text:'<b>Kelompok dewasa (20–49 tahun).</b> AWGS 2025 tidak menetapkan ambang untuk usia di bawah 50 tahun, sehingga kekuatan genggam dibandingkan dengan norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; 277.921 orang dari 12 negara, termasuk Indonesia). Norma usia '+g+', '+both+'. Di bawah P20 = di bawah norma; P20–P80 = rata-rata; di atas P80 = di atas rata-rata. Norma internasional Tomkinson dkk. (2025) dapat dipakai sebagai pembanding.'};
+ if(a<50)return {refs:['grgic2026','tomkinson2025'],text:'<b>Kelompok dewasa (20–49 tahun).</b> AWGS 2025 tidak menetapkan ambang untuk usia di bawah 50 tahun, sehingga kekuatan genggam dikategorikan dengan norma persentil Asia per kelompok usia 5 tahun (Grgic dkk., 2026; 277.921 orang dari 12 negara, termasuk Indonesia). Norma usia '+g+', '+both+'.'+KAT+' Norma internasional Tomkinson dkk. (2025) dapat dipakai sebagai pembanding.'};
  var lan=a>=60?'lansia (≥ 60 tahun)':'pra-lansia (50–59 tahun)',cutL=a>=65?28:34,cutP=a>=65?18:20,ct=sx==='L'?'laki-laki &lt; '+cutL+' kg':sx==='P'?'perempuan &lt; '+cutP+' kg':'laki-laki &lt; '+cutL+' kg dan perempuan &lt; '+cutP+' kg';
- return {refs:['awgs2025','grgic2026'],text:'<b>Kelompok '+lan+'.</b> Kekuatan genggam rendah ditetapkan dengan ambang AWGS 2025 untuk usia '+(a>=65?'≥ 65':'50–64')+' tahun: '+ct+'. Kekuatan rendah menjadi dasar penilaian kemungkinan sarkopenia; bila disertai massa otot rendah (BIA), kriteria sarkopenia terpenuhi. Sebagai informasi tambahan, norma persentil Asia usia '+g+' (Grgic dkk., 2026) adalah '+both+'.'};
+ return {refs:['awgs2025','grgic2026'],text:'<b>Kelompok '+lan+'.</b> Kekuatan genggam rendah ditetapkan dengan ambang AWGS 2025 untuk usia '+(a>=65?'≥ 65':'50–64')+' tahun: '+ct+'. Kekuatan rendah menjadi dasar penilaian kemungkinan sarkopenia; bila disertai massa otot rendah (BIA), kriteria sarkopenia terpenuhi. Kategori kekuatan dibandingkan dengan teman seusia memakai norma persentil Asia usia '+g+' (Grgic dkk., 2026): '+both+'.'+KAT};
 }
 Object.defineProperty(BASIS.grip,'text',{get:function(){return gripBasis().text},enumerable:true});
 Object.defineProperty(BASIS.grip,'refs',{get:function(){return gripBasis().refs},enumerable:true});
@@ -1460,9 +1472,9 @@ function calc(){
   if(!s||!a)h+='<br><span class="mut">Isi jenis kelamin dan usia untuk kategori.</span>';
   var cut=gripCut(s,a);
   if(cut!=null){var best=Math.max(o.gR||0,o.gL||0);o.awgs=best<cut?'Rendah (< '+cut+' kg)':'Tidak rendah';
-   h+='<br><span class="mut">Kelompok '+(a>=60?'lansia':'pra-lansia')+' – ambang AWGS 2025 usia '+(a>=65?'≥ 65':'50–64')+' th: &lt; '+cut+' kg. Nilai terbaik: '+f1(best)+' kg.</span>';}
-  else if(s&&a){var nr=gripNorm(s,a);if(nr)h+='<br><span class="mut">Kelompok dewasa (&lt; 50 th): norma persentil Asia usia '+nr[0]+'–'+(nr[0]+4)+' th (Grgic dkk. 2026): P20 '+f1(nr[1])+' · P50 '+f1(nr[2])+' · P80 '+f1(nr[3])+' kg.</span>';}
-  if(cut!=null){var nr2=gripNorm(s,a),bp=gripPct(Math.max(o.gR||0,o.gL||0),s,a);if(nr2&&bp)h+='<br><span class="mut">Posisi terhadap norma Asia usia '+nr2[0]+'–'+(nr2[0]+4)+' th: '+bp.k+' (P50 '+f1(nr2[2])+' kg).</span>';}
+   h+='<br>Kekuatan genggam (AWGS 2025, kelompok '+(a>=60?'lansia':'pra-lansia')+'): '+(best<cut?'<span class="tag t-bad">Rendah (&lt; '+cut+' kg)</span>':'<span class="tag t-ok">Tidak rendah</span>')+' <span class="mut">nilai terbaik '+f1(best)+' kg; ambang usia '+(a>=65?'≥ 65':'50–64')+' th &lt; '+cut+' kg.</span>';}
+  if(s&&a){var nr=gripNorm(s,a);if(nr)h+='<br><span class="mut">Kategori menurut persentil Asia usia '+gripGrp(nr)+' (Grgic dkk. 2026), '+(s==='L'?'laki-laki':'perempuan')+': P20 '+f1(nr[1])+' · P40 '+f1(nr[2])+' · P60 '+f1(nr[4])+' · P80 '+f1(nr[5])+' kg.</span>';
+   if(cut==null&&a>=20)h+='<br><span class="mut">Kelompok dewasa (&lt; 50 th): AWGS 2025 tidak menetapkan ambang.</span>';}
  }
  $('gripRes').innerHTML=h;
  var gbx=document.querySelector('.basis[data-basis=grip]');if(gbx)gbx.innerHTML=basisBlock('grip');
@@ -1681,7 +1693,7 @@ document.querySelector('main').addEventListener('change',function(){calc();saveD
 
 initBasis();
 /* ---------- akun ---------- */
-var APP_VERSION='6.4.1 (20 Des 2026)';
+var APP_VERSION='6.5 (20 Des 2026)';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='app.local'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var DEFAULT_CONFIG={apiKey:"AIzaSyDm_HcF1wc8oK7lahzJQCJCTlvrZJXJsJc",authDomain:"fisioterapi-ummetro.firebaseapp.com",projectId:"fisioterapi-ummetro",storageBucket:"fisioterapi-ummetro.firebasestorage.app",messagingSenderId:"411291393908",appId:"1:411291393908:web:0a2e99907fc6357a88d621"}; /* bisa diisi konfigurasi Firebase bawaan saat build */
 var ME=null;
