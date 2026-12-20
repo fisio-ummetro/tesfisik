@@ -61,6 +61,21 @@ th{background:#EEF2F6}
 .basis{overflow-wrap:anywhere;word-break:break-word;margin-top:10px;padding:10px 12px;border-left:3px solid var(--pri2);background:#F2F8FB;border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;color:var(--ink)}
 .basis b{color:var(--pri)}.basis ol{margin:4px 0 0;padding-left:18px}.basis li{margin:2px 0}
 .fitt{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.5}.fitt.pri{border-color:#E0A84A;background:#FFFBF2}.fitt div{margin-top:2px}
+.tmr{margin:10px 0;padding:10px 12px;border:1px dashed #9DB4D6;border-radius:12px;background:#F6F9FE}
+.tmr .tl{font-size:13px;color:var(--mut);margin-bottom:6px}.tmr .tw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tmr .tt{font:700 30px/1 ui-monospace,Menlo,Consolas,monospace;min-width:104px;color:var(--ink)}.tmr .tt.run{color:#0B6E4F}.tmr .tt.end{color:#B3261E}
+.tmr button{border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px;cursor:pointer;background:#E3EAF5;color:var(--ink)}
+.tmr button.go{background:var(--pri,#0B2161);color:#fff}.tmr button.plus{background:#0B6E4F;color:#fff;font-size:22px;padding:12px 22px;min-width:84px}
+.tmr .tc{font:700 26px/1 system-ui;min-width:40px;text-align:center}
+.dash{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}@media(min-width:700px){.dash{grid-template-columns:300px 1fr}}
+.dash svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.dtile{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:#fff;border:1px solid var(--line)}
+.dtile .dot{width:14px;height:14px;border-radius:50%;flex:none}.dtile b{display:block;font-size:14px}.dtile span{font-size:12.5px;color:var(--mut)}
+#print .rp h1{font-size:20pt}#print .rp .rt{display:flex;align-items:center;gap:12px;border:1.5px solid #ccc;border-radius:10px;padding:6px 12px;margin:5px 0;font-size:13pt;page-break-inside:avoid}
+#print .rp .rt .c{width:26px;height:26px;border-radius:50%;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print .rp .box{border:1.5px solid #ccc;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:12.5pt;page-break-inside:avoid}#print .rp h2{font-size:14pt;border:0;margin:12px 0 4px}
+#print .rp .ex{display:grid;grid-template-columns:1fr 1fr;gap:8px}#print .rp .ex div{border:1.5px solid #ccc;border-radius:10px;padding:8px 10px;font-size:12pt;page-break-inside:avoid}
+#print .rp *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .acuan{display:inline-block;margin-top:4px;font-size:11.5px;color:#8a5a00;background:#FFF4E0;border-radius:6px;padding:1px 7px}
 .vflag{margin-top:8px;padding:10px;border-radius:10px;font-size:14px}
 header{display:flex;align-items:center;gap:8px}header .t{flex:1;min-width:0}
@@ -489,6 +504,7 @@ nav button{color:#b9c6e6}
    <div><label>Jumlah lintasan ditempuh</label><input id="m6Laps" type="number" inputmode="numeric"></div>
    <div><label>Sisa jarak terakhir (m)</label><input id="m6Extra" type="number" inputmode="decimal" step="0.5"></div>
   </div>
+  <div class="tmr" data-mode="count" data-dur="360" data-target="m6Laps" data-label="6MWT – ketuk +1 tiap satu lintasan" data-beep="60"></div>
   <p class="mut">1 lintasan = satu kali jalan sepanjang lintasan (bukan bolak-balik). Atau isi jarak total langsung:</p>
   <label>Jarak total (m) – opsional, menggantikan hitungan di atas</label><input id="m6DistIn" type="number" inputmode="decimal">
   <h3>Tanda vital</h3>
@@ -542,6 +558,7 @@ nav button{color:#b9c6e6}
    <div><label>Chair sit-and-reach (cm, ±)</label><input id="sftCsr" type="number" inputmode="decimal" step="0.5" placeholder="kosong = ambil dari tab S&amp;R"></div>
    <div><label>Back scratch (cm, ±)</label><input id="sftBs" type="number" inputmode="decimal" step="0.5"></div>
   </div>
+<div class="tmr" data-mode="count" data-dur="30" data-target="sftCs" data-label="30-s chair stand"></div><div class="tmr" data-mode="count" data-dur="30" data-target="sftAc" data-label="30-s arm curl"></div><div class="tmr" data-mode="count" data-dur="120" data-target="sftSt" data-label="2-minute step (hitung lutut kanan)"></div><div class="tmr" data-mode="stop" data-target="sftUg" data-label="8-ft up-and-go"></div>
   <div class="res" id="sftRes">Isi hasil item yang dilakukan.</div>
   <label>Catatan</label><textarea id="sftCat"></textarea>
   <div class="basis" data-basis="sft"></div>
@@ -564,6 +581,7 @@ nav button{color:#b9c6e6}
    <span>Semi-tandem</span><input id="spSemi" type="number" inputmode="decimal" step="0.01" max="10"><span></span>
    <span>Tandem</span><input id="spTand" type="number" inputmode="decimal" step="0.01" max="10"><span></span>
   </div>
+  <div class="tmr" data-mode="stop" data-target="spSide,spSemi,spTand" data-max="10" data-label="Keseimbangan (berhenti otomatis di 10 detik; isi berurutan)"></div>
   <h3>Kecepatan jalan</h3>
   <div class="row">
    <div><label>Jarak lintasan</label><select id="spGLen"><option value="4">4 m (SPPB)</option><option value="6">6 m (AWGS)</option></select></div>
@@ -573,9 +591,11 @@ nav button{color:#b9c6e6}
    <div><label>Waktu 1 (detik)</label><input id="spG1" type="number" inputmode="decimal" step="0.01"></div>
    <div><label>Waktu 2 (detik)</label><input id="spG2" type="number" inputmode="decimal" step="0.01"></div>
   </div>
+  <div class="tmr" data-mode="stop" data-target="spG1,spG2" data-label="Waktu jalan"></div>
   <label class="chk"><input type="checkbox" id="spGNo">Tidak mampu berjalan</label>
   <h3>5× chair stand</h3>
   <label>Waktu 5 kali duduk–berdiri (detik)</label><input id="spCs" type="number" inputmode="decimal" step="0.01">
+  <div class="tmr" data-mode="stop" data-target="spCs" data-label="5× chair stand"></div>
   <label class="chk"><input type="checkbox" id="spCsNo">Tidak mampu berdiri tanpa tangan / tidak selesai dalam 60 detik</label>
   <div class="res" id="sppbRes">Isi komponen SPPB.</div>
   <label>Catatan</label><textarea id="sppbCat"></textarea>
@@ -623,6 +643,7 @@ nav button{color:#b9c6e6}
   <label class="chk"><input type="checkbox" id="tugo3">Berpegangan pada dinding/benda</label>
   <label class="chk"><input type="checkbox" id="tugo4">Berbalik lambat atau ragu-ragu</label>
   <label class="chk"><input type="checkbox" id="tugo5">Butuh dorongan tangan untuk berdiri</label>
+  <div class="tmr" data-mode="stop" data-target="tug1,tug2,tug3" data-label="TUG (isi percobaan 1→3)"></div>
   <div class="res" id="tugRes">Isi waktu tempuh.</div>
   <label>Catatan</label><textarea id="tugCat"></textarea>
   <p class="mut">Ambang risiko jatuh: TUG &gt; 15 detik (World Falls Guidelines 2022, rekomendasi GRADE 1B sebagai alternatif kecepatan berjalan &lt; 0,8 m/s).</p>
@@ -683,6 +704,7 @@ nav button{color:#b9c6e6}
 <section id="hasil">
  <div class="card">
   <h2>Rekapitulasi</h2>
+  <div id="dash"></div>
   <div id="rekap"></div>
  </div>
  <div class="card">
@@ -703,6 +725,7 @@ nav button{color:#b9c6e6}
   <div class="btns">
    <button class="btn" onclick="saveRecord()">Simpan Data</button>
    <button class="btn sec" onclick="doPrint()">Cetak / PDF</button>
+   <button class="btn sec" onclick="doRapor()">Rapor Kebugaran (untuk klien)</button>
   </div>
   <div class="btns">
    <button class="btn sec" onclick="shareCurrent()">Bagikan Ringkasan</button>
@@ -982,6 +1005,7 @@ function calc3(o){
  $('prakBox').style.display=$('modePrak').checked?'':'none';$('crCard').style.display=$('modePrak').checked?'':'none';
  /* FITT */
  o.fitt=fittPlan(o);$('fitt').innerHTML=fittHTML(o.fitt);
+ if($('dash'))drawDash(o);
 }
 function rows3(o,rows){
  if(has('sft'))SFT_ITEMS.forEach(function(it){var x=o.sft[it[0]];if(x&&x.v!=null)rows.push(['SFT – '+it[1],(it[2]==='cm'&&x.v>0?'+':'')+f1(x.v)+' '+it[2],tag(x.c)])});
@@ -1007,7 +1031,8 @@ function print3(o,L,k){var h='';
  if(has('fesi')){h+='<h2>'+L()+'Short FES-I (Kekhawatiran Jatuh)</h2><table><tr><th>No</th><th>Kegiatan</th><th>Skor</th></tr>'+FES_ITEMS.map(function(t,i){return '<tr><td>'+(i+1)+'</td><td>'+t+'</td><td>'+v('fes'+(i+1))+'</td></tr>'}).join('')+'<tr><td></td><td><b>Total</b></td><td><b>'+(o.fes==null?'–':o.fes+' / 28')+'</b></td></tr></table><p>Interpretasi: '+k(o.fesc)+'. Catatan: '+v('fesCat')+'</p>'}
  if(o.otot)h+='<p><b>Status otot (AWGS 2025):</b> '+o.otot+'.</p>';
  return h}
-function printFitt(o,L){var f=o.fitt;if(!f.rows.length&&!f.stop)return '';
+function printFitt(o,L){var f=o.fitt;if(!f.rows.length&&!f.stop)return '';var ds=domains(o),pf=ds.length?'<h2>'+L()+'Profil Kebugaran</h2><div style="display:flex;gap:16px;align-items:center"><div style="width:260px">'+radarSVG(ds)+'</div><table>'+ds.map(function(d){return '<tr><td>'+d.n+'</td><td><b>'+LVT[d.l]+'</b></td><td style="font-size:9pt">'+d.t+'</td></tr>'}).join('')+'</table></div>':'';return pf+printFitt0(o,L)}
+function printFitt0(o,L){var f=o.fitt;
  return '<h2>'+L()+'Rekomendasi Latihan (FITT)</h2>'+(f.stop?'<p><b>'+f.stop+'</b></p>':'')+(f.rows.length?'<table><tr><th>Komponen</th><th>Frekuensi</th><th>Intensitas</th><th>Waktu/volume</th><th>Jenis (contoh)</th></tr>'+f.rows.map(function(r){return '<tr><td>'+(r.p?'<b>'+r.k+' (prioritas)</b>':r.k)+'</td><td>'+r.f+'</td><td>'+r.i+'</td><td>'+r.t+'</td><td>'+r.ty+'</td></tr>'}).join('')+'</table>':'')+(f.notes.length?'<p><b>Perhatian:</b> '+f.notes.join(' ')+'</p>':'')+'<p>Progresi: '+f.prog+' Penyesuaian: '+v('fittCat')+'</p><p style="font-size:9pt"><i>Rekomendasi otomatis sebagai acuan awal (ACSM 2025; ICFSR 2025; World Falls Guidelines 2022), bukan pengganti penilaian klinis.</i></p>'}
 function printPrak(L){if(!$('modePrak').checked)return '';function tr(a,b){return '<tr><td style="width:40%">'+a+'</td><td>'+b+'</td></tr>'}
  return '<h2>'+L()+'Praktikum &amp; Clinical Reasoning</h2><table>'+tr('Mahasiswa (pemeriksa) / NIM',v('pemeriksa')+' / '+v('mhsNim'))+tr('Kelompok / kelas',v('mhsKel')+' / '+v('mhsKelas'))+tr('Mata kuliah',v('mhsMk'))+tr('Dosen pembimbing',v('mhsDosen'))+tr('Daftar masalah',v('crMasalah'))+tr('Tujuan',v('crTujuan'))+tr('Rencana intervensi &amp; edukasi',v('crRencana'))+tr('Refleksi',v('crRefleksi'))+'</table>'}
@@ -1071,6 +1096,81 @@ var CSV3=(function(){var c=[],g={};function add(grp,k,l){c.push([k,l]);g[k]=grp}
  return {cols:c,grp:g}})();
 var CSV_PRAK=[['$otot','Status otot AWGS 2025'],['$fittPri','Prioritas latihan'],['fittCat','Catatan program latihan'],['modePrak','Praktikum'],['mhsNim','NIM'],['mhsKel','Kelompok'],['mhsKelas','Kelas'],['mhsMk','Mata kuliah'],['mhsDosen','Dosen pembimbing'],['crMasalah','CR masalah'],['crTujuan','CR tujuan'],['crRencana','CR rencana'],['crRefleksi','CR refleksi']];
 /* ================= /TES LANSIA ================= */
+/* ================= v6.1: stopwatch/penghitung, dashboard, rapor ================= */
+var AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0.25,AC.currentTime);o.start();o.stop(AC.currentTime+(d||0.15))}catch(e){}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function fmtT(sec,dec){if(dec){return (Math.floor(sec*100)/100).toFixed(2).replace('.',',')}var m=Math.floor(sec/60),x=Math.ceil(sec%60);if(x===60){m++;x=0}return m+':'+(x<10?'0':'')+x}
+function setVal(id,val){var e=$(id);e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}));calc();saveDraft()}
+function initTimers(){document.querySelectorAll('.tmr').forEach(function(w){
+ var d=w.dataset,targets=d.target.split(','),mode=d.mode,dur=+d.dur||0,max=+d.max||0,beepEvery=+d.beep||0;
+ w.innerHTML='<div class="tl">⏱ '+d.label+'</div><div class="tw"><span class="tt">'+(mode==='count'?fmtT(dur):'0,00')+'</span>'+(mode==='count'?'<button class="minus" type="button">−1</button><span class="tc">0</span><button class="plus" type="button">+1</button>':'')+'<button class="go" type="button">Mulai</button><button class="rs" type="button">Ulang</button></div>';
+ var tl=w.querySelector('.tl'),tl0=tl.innerHTML;function note(m){tl.innerHTML=tl0+' · <b>'+m+'</b>';setTimeout(function(){tl.innerHTML=tl0},4000)}
+ var tt=w.querySelector('.tt'),go=w.querySelector('.go'),rs=w.querySelector('.rs'),tc=w.querySelector('.tc'),cnt=0,t0=0,iv=null,lastBeep=0,running=false;
+ function stop(fin){clearInterval(iv);iv=null;running=false;tt.classList.remove('run');go.textContent='Mulai';
+  if(mode==='count'){if(fin){tt.textContent='0:00';tt.classList.add('end');beep(660,0.6);vib([300,100,300]);setVal(targets[0],cnt);note('Waktu habis – '+cnt+' tersimpan ke kolom')}}
+  else{var sec=(Date.now()-t0)/1000;if(max&&sec>max)sec=max;var tg=targets.filter(function(id){return $(id).value===''})[0]||targets[targets.length-1];setVal(tg,(Math.round(sec*100)/100));beep(880,0.15)}}
+ function tick(){var el=(Date.now()-t0)/1000;
+  if(mode==='count'){var left=dur-el;if(beepEvery){var m=Math.floor(el/beepEvery);if(m>lastBeep&&left>0.5){lastBeep=m;beep(990,0.2);vib(150)}}if(left<=0){stop(true);return}tt.textContent=fmtT(left)}
+  else{if(max&&el>=max){tt.textContent=fmtT(max,1);stop(false);return}tt.textContent=fmtT(el,1)}}
+ go.onclick=function(){if(running){if(mode==='count'){if(!confirm('Hentikan hitungan sebelum waktu habis? Nilai tidak disimpan.'))return;clearInterval(iv);running=false;go.textContent='Mulai';tt.classList.remove('run');return}stop(false);return}
+  if(mode==='count'){cnt=0;tc.textContent='0';tt.classList.remove('end');lastBeep=0}
+  beep(1200,0.12);t0=Date.now();running=true;go.textContent=mode==='count'?'Hentikan':'Stop';tt.classList.add('run');iv=setInterval(tick,mode==='count'?200:40)};
+ rs.onclick=function(){clearInterval(iv);running=false;go.textContent='Mulai';tt.classList.remove('run','end');tt.textContent=mode==='count'?fmtT(dur):'0,00';cnt=0;if(tc)tc.textContent='0'};
+ if(mode==='count'){w.querySelector('.plus').onclick=function(){if(!running){note('Tekan Mulai dulu');return}cnt++;tc.textContent=cnt;vib(30)};w.querySelector('.minus').onclick=function(){if(cnt>0)cnt--;tc.textContent=cnt}}
+})}
+initTimers();
+/* ---------- dashboard ---------- */
+function lv(c){return c==='t-bad'?1:c==='t-warn'?2:c==='t-ok'?3:null}
+function domains(o){
+ var D={kek:{n:'Kekuatan',x:[]},dt:{n:'Daya tahan',x:[]},flx:{n:'Fleksibilitas',x:[]},kes:{n:'Keseimbangan',x:[]},kom:{n:'Komposisi tubuh',x:[]}};
+ function add(k,l,t){if(l)D[k].x.push({l:l,t:t})}
+ var sf=o.sft||{};function sl(k){var x=sf[k];return x&&x.c&&x.c.r?(x.c.low?1:3):null}
+ if(has('grip')){var gc=gripCut(sex(),age());if(gc!=null&&(o.gR!=null||o.gL!=null))add('kek',o.gripLow?1:3,'Hand grip')}
+ if(has('sft')){add('kek',sl('cs'),'Chair stand');add('kek',sl('ac'),'Arm curl');add('dt',sl('st'),'2-minute step');add('flx',sl('csr'),'Chair sit-and-reach');add('flx',sl('bs'),'Back scratch');add('kes',sl('ug'),'8-ft up-and-go')}
+ if(has('sppb')){if(o.spCsT!=null||$('spCsNo').checked)add('kek',o.csLow?1:3,'5× chair stand');if(o.sppb!=null)add('kes',o.sppb<=6?1:o.sppb<=9?2:3,'SPPB');if(o.spGS!=null)add('kes',o.spGS<0.8?1:o.spGS<1?2:3,'Kecepatan jalan')}
+ if(has('mmt')&&o.mmtWeak)add('kek',o.mmtWeak.length?2:3,'MMT');
+ if(has('mwt')&&o.m6Pct!=null)add('dt',o.m6Pct<80?1:o.m6Pct<100?2:3,'6MWT');
+ if(has('sr')&&o.src)add('flx',lv(o.src.c),'Sit and reach');
+ if(has('tug')&&o.tug!=null)add('kes',o.tug>15?1:3,'TUG');
+ if(has('bbs')&&o.bbsTot!=null&&o.bbsN===14)add('kes',o.bbsTot<=40?1:o.bbsTot<=45?2:3,'BBS');
+ if(has('fesi')&&o.fesc)add('kes',lv(o.fesc.c),'FES-I');
+ if(has('bia')){if(o.bmic)add('kom',lv(o.bmic.c),'IMT');if(o.smic)add('kom',lv(o.smic.c),'SMI')}
+ var out=[];for(var k in D){var x=D[k].x;if(!x.length)continue;var m=x.reduce(function(a,b){return a+b.l},0)/x.length,mn=Math.min.apply(null,x.map(function(b){return b.l}));
+  var lvl=mn===1?1:(m<2.6?2:3);out.push({k:k,n:D[k].n,v:m,l:lvl,t:x.map(function(b){return b.t}).join(', ')})}
+ return out}
+var LVC={1:'#D93025',2:'#E8A317',3:'#1E8E3E'},LVT={1:'Perlu ditingkatkan',2:'Cukup',3:'Baik'};
+function radarSVG(ds,big){var n=ds.length,W=300,cx=150,cy=150,R=100,pts=[],ax='',lab='',grid='';
+ if(n<3)return '';
+ for(var g=1;g<=3;g++){var gp=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;gp.push((cx+R*g/3*Math.cos(a)).toFixed(1)+','+(cy+R*g/3*Math.sin(a)).toFixed(1))}grid+='<polygon points="'+gp.join(' ')+'" fill="'+(g===3?'#F4F6FA':'none')+'" stroke="#CBD3E1" stroke-width="1"/>'}
+ ds.forEach(function(d,i){var a=-Math.PI/2+i*2*Math.PI/n,r=R*d.v/3;pts.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1));
+  ax+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="#CBD3E1"/>';
+  var lx=cx+(R+18)*Math.cos(a),ly=cy+(R+18)*Math.sin(a),anc=Math.abs(Math.cos(a))<0.2?'middle':(Math.cos(a)>0?'start':'end');
+  lab+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" font-size="'+(big?22:12.5)+'" text-anchor="'+anc+'" fill="#1F2A44" font-family="system-ui,sans-serif" font-weight="600">'+d.n+'</text>'});
+ var dots=ds.map(function(d,i){var a=-Math.PI/2+i*2*Math.PI/n,r=R*d.v/3;return '<circle cx="'+(cx+r*Math.cos(a)).toFixed(1)+'" cy="'+(cy+r*Math.sin(a)).toFixed(1)+'" r="6" fill="'+LVC[d.l]+'" stroke="#fff" stroke-width="2"/>'}).join('');
+ return '<svg viewBox="-95 -5 '+(W+190)+' '+(W+10)+'" xmlns="http://www.w3.org/2000/svg">'+grid+ax+'<polygon points="'+pts.join(' ')+'" fill="rgba(11,33,97,.18)" stroke="#0B2161" stroke-width="2"/>'+dots+lab+'</svg>'}
+function drawDash(o){var ds=domains(o);if(!ds.length){$('dash').innerHTML='';return}
+ $('dash').innerHTML='<h3 style="margin-top:0">Profil kebugaran</h3><div class="dash"><div>'+(radarSVG(ds)||'<p class="mut">Diagram radar muncul bila minimal 3 komponen kebugaran diukur.</p>')+'</div><div>'+ds.map(function(d){return '<div class="dtile"><i class="dot" style="background:'+LVC[d.l]+'"></i><div><b>'+d.n+': '+LVT[d.l]+'</b><span>'+d.t+'</span></div></div>'}).join('')+'<p class="mut" style="margin:4px 0 0">Titik makin ke luar = makin baik. Warna mengikuti indikator terburuk pada komponen itu.</p></div></div>'}
+/* ---------- rapor kebugaran untuk klien ---------- */
+var RAPOR_TIP={kek:['Duduk–berdiri dari kursi tanpa bantuan tangan','10 kali × 2 putaran, 3 hari/minggu'],dt:['Jalan kaki santai sampai sedikit terengah tapi masih bisa mengobrol','Mulai 10 menit, tambah sedikit demi sedikit sampai 30 menit/hari'],flx:['Regangkan otot paha belakang, betis, dan bahu','Tahan 30 detik, 2–3 kali, setiap hari'],kes:['Berdiri dengan satu kaki di depan kaki lain sambil berpegangan pada meja/kursi','Tahan 10–30 detik, 3 kali, setiap hari'],kom:['Makan teratur dengan lauk berprotein (telur, ikan, tahu, tempe) setiap kali makan','Ikuti juga saran gizi dari petugas kesehatan']};
+function doRapor(){var o=calc(),ds=domains(o),nm=esc($('nama').value||'Bapak/Ibu');
+ if(o.tvClear==='Tunda tes fisik'&&!ds.length){}
+ var pri=ds.filter(function(d){return d.l<3}).sort(function(a,b){return a.v-b.v}),good=ds.filter(function(d){return d.l===3});
+ var tips=(pri.length?pri:ds).slice(0,4).map(function(d){return RAPOR_TIP[d.k]?'<div><b>'+RAPOR_TIP[d.k][0]+'</b><br>'+RAPOR_TIP[d.k][1]+'</div>':''}).join('');
+ if(!tips)tips='<div><b>Jalan kaki santai</b><br>30 menit/hari, 5 hari/minggu</div><div><b>Duduk–berdiri dari kursi</b><br>10 kali × 2 putaran, 3 hari/minggu</div>';
+ var tv=o.tvS!=null&&o.tvD!=null?'Tekanan darah: <b>'+Math.round(o.tvS)+'/'+Math.round(o.tvD)+' mmHg</b>'+(o.tvBP?' ('+o.tvBP.k+')':''):'';
+ var h='<div class="rp"><div style="text-align:center"><img src="logo.png" style="height:64px"></div><h1 style="text-align:center;margin:4px 0">Rapor Kebugaran</h1><div class="sub">PHYSIO-METRICS · Prodi D3 Fisioterapi UM Metro</div>'+
+ '<div class="box" style="font-size:13pt">Nama: <b>'+nm+'</b>'+(age()!=null?' · Usia: <b>'+age()+' tahun</b>':'')+'<br>Tanggal pemeriksaan: <b>'+v('tglperiksa')+'</b>'+(tv?'<br>'+tv:'')+'</div>'+
+ (o.tvClear==='Tunda tes fisik'?'<div class="box" style="border-color:#D93025"><b>Tes fisik ditunda.</b> Silakan periksakan diri ke dokter/puskesmas sebelum mulai berlatih.</div>':'')+
+ (ds.length?'<h2>Hasil Anda</h2>'+'<div style="display:flex;gap:14px;align-items:center">'+(ds.length>=3?'<div style="width:300px;flex:none">'+radarSVG(ds,true)+'</div>':'')+'<div style="flex:1">'+ds.map(function(d){return '<div class="rt"><span class="c" style="background:'+LVC[d.l]+'"></span><span><b>'+d.n+'</b><br>'+LVT[d.l]+'</span></div>'}).join('')+'</div></div>':'')+
+ (good.length?'<div class="box">👍 Pertahankan: <b>'+good.map(function(d){return d.n.toLowerCase()}).join(', ')+'</b> Anda sudah baik.</div>':'')+
+ '<h2>Latihan di rumah</h2><div class="ex">'+tips+'</div>'+
+ '<div class="box" style="border-color:#D93025"><b>Hentikan latihan dan istirahat bila:</b> nyeri dada, sesak berat, pusing atau mau pingsan, jantung berdebar tidak teratur, atau nyeri sendi yang makin berat.</div>'+
+ '<p style="font-size:12pt;margin:6px 0">Periksa ulang dalam <b>8–12 minggu</b> untuk melihat kemajuan.'+(v('pemeriksa')!=='–'?' Pemeriksa: <b>'+v('pemeriksa')+'</b>.':'')+'</p></div>';
+ $('print').innerHTML=h;
+ var job='Rapor-Kebugaran-'+($('nama').value||'klien').replace(/\s+/g,'-');
+ if(window.Android&&Android.print)Android.print(job);else window.print()}
+/* ================= /v6.1 ================= */
+
 
 
 /* ---------- alamat (Lampung) ---------- */
@@ -1467,7 +1567,7 @@ document.querySelector('main').addEventListener('change',function(){calc();saveD
 
 initBasis();
 /* ---------- akun ---------- */
-var APP_VERSION='6.0 (20 Des 2026)';
+var APP_VERSION='6.1 (20 Des 2026)';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='app.local'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var DEFAULT_CONFIG={apiKey:"AIzaSyDm_HcF1wc8oK7lahzJQCJCTlvrZJXJsJc",authDomain:"fisioterapi-ummetro.firebaseapp.com",projectId:"fisioterapi-ummetro",storageBucket:"fisioterapi-ummetro.firebasestorage.app",messagingSenderId:"411291393908",appId:"1:411291393908:web:0a2e99907fc6357a88d621"}; /* bisa diisi konfigurasi Firebase bawaan saat build */
 var ME=null;
